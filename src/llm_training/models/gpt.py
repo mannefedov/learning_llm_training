@@ -18,6 +18,8 @@ from .attention import CausalSelfAttention, build_attention
 class Block(nn.Module):
     def __init__(self, config: GPTConfig, layer_index: int = 0):
         super().__init__()
+        if config.loop_repeats != 1:
+            raise ValueError("Looped transformers currently require the MLX backend")
         if config.attention_architecture == "mla":
             raise ValueError("MLA currently requires the MLX backend")
         self.attention_norm = nn.LayerNorm(config.d_model)

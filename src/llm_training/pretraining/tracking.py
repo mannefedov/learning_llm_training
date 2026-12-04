@@ -6,9 +6,12 @@ from datetime import datetime, timezone
 import hashlib
 from importlib.metadata import version
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
+import uuid
+import warnings
 
 
 def environment_metadata(tokenizer_path: Path) -> dict:
@@ -43,11 +46,38 @@ def log_run(output_dir: Path, metadata: dict):
     At step zero there is no training loss, represented by an empty CSV field.
     """
     metadata = dict(metadata)
-    metadata.update(status="running", started_at=datetime.now(timezone.utc).isoformat())
+    metadata.update(status="running", started_at=datetime.now(timezone.utc).isoformat(),
+                    registry_id=uuid.uuid4().hex)
     metadata_path = output_dir / "metadata.json"
 
     def save_metadata():
         metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+    # Project artifact runs are durable experiments. External temporary runs stay
+    # local unless the caller explicitly selects a database through the environment.
+    from llm_training.experiments.registry import DEFAULT_DB, Registry
+    registry_path = os.environ.get("LLM_EXPERIMENT_DB")
+    if registry_path is None and output_dir.resolve().is_relative_to(DEFAULT_DB.parent.parent / "artifacts"):
+        registry_path = DEFAULT_DB
+    registry_warned = False
+
+    def update_registry():
+        nonlocal registry_warned
+        if registry_path is None or str(registry_path).lower() == "off":
+            return
+        registry = None
+        try:
+            registry = Registry(registry_path)
+            registry.sync_run(output_dir, metadata)
+            registry.export(Path(registry_path).with_suffix(".json"))
+        except Exception as error:
+            # A locked/unavailable summary DB must not terminate training.
+            if not registry_warned:
+                warnings.warn(f"Experiment registry update failed: {error}", RuntimeWarning)
+                registry_warned = True
+        finally:
+            if registry is not None:
+                registry.close()
 
     save_metadata()
     try:
@@ -62,6 +92,7 @@ def log_run(output_dir: Path, metadata: dict):
                 writer.writerow({"step": step, "train_loss": train_loss, "val_loss": val_loss,
                                  **(efficiency or {})})
                 file.flush()
+                update_registry()
 
             yield record
     except BaseException as error:
@@ -72,3 +103,4 @@ def log_run(output_dir: Path, metadata: dict):
     finally:
         metadata["finished_at"] = datetime.now(timezone.utc).isoformat()
         save_metadata()
+        update_registry()

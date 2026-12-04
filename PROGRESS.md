@@ -2108,3 +2108,345 @@ Update this log before pushing work.
   Rechecked changed Python/notebook syntax,TOML parsing and diff whitespace.
 - Training artifacts remain ignored. No additional training or sweeps launched
   for this commit. Next work is analysis of the user-run architecture experiments.
+
+## 2026-11-26 — Investigate prior local Flint serving workaround
+
+- Located November 9 Claude session outside this workspace and Homebrew
+  vllm-metal0.33.0 installation (mlx-lm0.32.3.dev12+g4cfc64784).
+- Recorded workaround changed checkpoint files, not serving source: removed
+  language_model. prefixes from1798 tensor names and per-layer quantization
+  keys, then separately removed47all-zero expert_bias tensors. Fixed copy is
+  ~/models/flint-oQ2e-fixed; prefix conversion script is
+  ~/scripts/strip_flint_prefix.py and does not include the separate bias removal.
+- Verified original/fixed index differences, both quantization dictionaries,
+  and zero bytes for all47original bias tensors using safetensors headers and
+  small tensor reads. No model execution or package changes performed.
+- Upstream mlx-lm Flint source inspected via GitHub still lacks these name
+  adaptations. Likely contribution belongs in mlx-lm checkpoint/config loading;
+  prospective fix needs regression coverage and explicit nonzero-bias handling.
+  No contribution prepared or submitted; current-main end-to-end load untested.
+
+## 2026-11-26 — Diagnose mlx-lm Flint baseline test failure
+
+- Inspected clean sibling mlx-lm checkout6fe0ce48c90c with MLX0.32.5.
+  Reproduced test_flint left-padding decode parity failure; other two Flint
+  tests passed. No checkpoint loading occurs in the failing test.
+- Tiny seeded diagnostic: prefill matched exactly; decode maximum difference
+  was0.001523 with default GPU precision. Cache/window variants retained it.
+  MLX_ENABLE_TF32=0 reduced decode difference to4.92e-7; all3Flint tests passed
+  with the same environment setting. No sibling repository files changed.
+- Next: use TF32-disabled baseline for checkpoint compatibility regression
+  tests; actual checkpoint loading and implementation remain unrun.
+
+## 2026-11-26 — Prepare mlx-lm Flint checkpoint compatibility fix
+
+- Applied local changes in sibling ~/Desktop/learning/mlx-lm: normalize
+  language_model. weight prefixes in Flint checkpoint.sanitize; discard only
+  zero-valued MoE expert_bias tensors and reject nonzero biases explicitly.
+  Existing infer_quant_config handles mixed quantization after weight renaming,
+  so no generic loader/config changes were needed.
+- Added synthetic strict-load regression with prefixed names and quantization
+  maps, mixed2/4/8-bit weights, zero routing biases, exact parameter equality,
+  and output parity; separate test covers zero/nonzero biases with both layouts.
+- Verified new regressions fail before applying production fix. Afterwards all
+  5Flint tests and all514unit tests passed with MLX_ENABLE_TF32=0 (133.788s).
+  Black,isort,ruff hooks passed on both changed files; git diff --check passed.
+- Offline smoke: original cached flint-oQ2e checkpoint loaded unchanged and
+  generated16tokens successfully (13.946GB peak). Log /private/tmp/flint-patched-smoke.log;
+  full test log /private/tmp/mlx-lm-flint-suite.log. No vLLM integration test run.
+- Two local files changed in mlx-lm; no commit,push,or PR created. User reviews
+  diff and writes submission text per mlx-lm policy; integration optional next.
+
+## 2026-11-26 — Simplify mlx-lm Flint regression tests
+
+- At user request removed the synthetic mixed-quantization file-loading test.
+  Extended existing test_flint_sanitize to cover bare/prefixed weights plus
+  a zero routing bias through strict loading and existing output comparison.
+  Kept one separate nonzero-bias rejection test. Production fix unchanged.
+- All4Flint tests passed with TF32 disabled; formatting/lint and whitespace
+  checks passed. Previous full-suite and real-checkpoint smoke results remain
+  applicable to the unchanged production fix; full suite not rerun for test
+  simplification. Tests preserve known layout support, not future upstream
+  naming changes. No commit or PR submitted.
+
+## 2026-12-01 — Fixed-loop transformer implementation and tutorial
+
+- Researched Universal Transformers (https://arxiv.org/abs/1807.03819), Ouro
+  (https://arxiv.org/abs/2510.25741), Huginn/recurrent depth
+  (https://arxiv.org/abs/2502.05171), and November2026revision of Closing the Loop
+  (https://arxiv.org/abs/2610.00673). Implemented the fixed-count shared-stack
+  baseline, keeping its differences from learned halting, exit losses, input
+  injection, variable-depth training and truncated backpropagation explicit.
+- Added model.loop_repeats(default1), execution-order/effective-depth helpers,
+  and MLX repeated block calls with full gradient flow. Parameters are stored
+  once; embeddings enter once; final normalization/readout/loss follow the last
+  visit. Residual initialization uses executed depth as the existing heuristic.
+  μP recurrence is rejected pending validation; Torch rejects loop_repeats>1.
+- Existing MLA/MoE/reference/fused/SWA options compose with recurrence. Activation
+  and routing statistics label loop visits separately; MoE auxiliary loss averages
+  over executed visits. Weight and token/parameter counts stay unique. Metadata
+  records effective_depth. Default one-pass paths and legacy checkpoints retain
+  their prior behavior. Forward/generation and CLI support inference loop overrides.
+- Added612,096-parameter width64/two-block/three-pass configs:150.016Mtargets
+  atcontext256 as the main experiment,plus a1,000-update/context64 smoke config.
+  Both use the existing8ktokenizer/cache. Full corpus runs left for user.
+- Created notebook15 with29small executable cells/native outputs:linear shared
+  gradients, explicit transformer unroll, parameter/depth comparison, per-visit
+  hooks,250-update memorization, inference-budget comparison and saved reload.
+  All cells executed;3plots visually checked. Fixed-passage CE9.0090→0.03953.
+  Inference loop losses were1:2.2545,2:0.1292,3:0.03953,4:0.1286,6:3.3988;
+  this is a toy trained at3passes and does not demonstrate reasoning or monotonic
+  test-time gains. Source links and implementation differences are in notebook.
+- Verification:all86tests passed in the patched MLX environment. New checks
+  compare logits and summed shared gradients with an independent untied unroll,
+  parameter counts,causality,per-visit observers,compiled MLA+MoE+flash/SWA,
+  generation,strict loop-config resume compatibility,and exact interrupted versus
+  uninterrupted model/optimizer states. Config arithmetic and syntax checked.
+  No full training launched;updated model README and notebook index.
+
+## 2026-12-03 — Open-model speculative decoding and dialog notebook
+
+- Researched AI2's Nov 30 Olmicro release (275M–2.7B base, hybrid recurrent
+  Gated DeltaNet/full attention). Chose full-attention Qwen3 4B Instruct 2507
+  4-bit target + Qwen3 0.6B 4-bit draft for this initial chat/rollback experiment.
+  Olmicro requires recurrent-state rollback beyond this decoder's trimmable KV
+  interface. Sources and implementation scope are linked in notebook 16.
+- Added `src/llm_training/inference/`: explicit greedy block proposal/verification,
+  accepted-prefix KV rewind, correction/bonus handling, EOS and budget stopping,
+  per-round context/proposed/accepted/compared/emitted/timing statistics. Acceptance
+  denominator includes rejected and unused proposal tails. Target-only baseline
+  shares the same request/timing interface; no stochastic sampling implementation.
+- Dialog runner validates tokenizers, checks context budgets, saves full transcript,
+  exact prompt/output tokens, per-round statistics and model/version metadata.
+  Teacher-token JSONL export supports a later draft-distillation experiment;
+  previous 8k-tokenizer checkpoints cannot directly produce this target's IDs.
+  No draft training implemented or performed in this session.
+- Notebook 16 has bite-size mechanism cells, editable dialog and optional live
+  input loop, proposal-weighted acceptance/context and per-turn plots, accepted
+  prefix histogram, optional warmed/alternating matched-prompt K=2/4/8 timing
+  comparison and fixed-question/growing-background probe. Reports exact output
+  equality and prefill/decode/total latency separately; each request uses fresh
+  caches. Plot descriptions identify the specific denominators and comparisons.
+- Created isolated `.venv-inference`, installed stable MLX-LM 0.32.2, MLX 0.32.5,
+  Transformers 5.25.1, matplotlib and ipykernel; registered the environment-local
+  `llm-inference` kernel. Training environments untouched; added inference extra,
+  short module README, root/notebook links, and ignored the new environment.
+- Verification: eight tests passed on Metal in the inference environment, including
+  prefix-dependent synthetic rejection/rewind, all-accepted/always-rejected/partial
+  rounds, EOS, tiny random Qwen vs uncached greedy oracle, dialog export/replay,
+  tokenizer mismatch/context guard, plotting, and matched-prompt comparisons.
+  Syntax/notebook-cell compilation and whitespace checks passed. Executed all 26
+  notebook code cells with a tiny random Qwen fixture and the real target tokenizer;
+  optional extended benchmarks remained off. Fixture outputs stay in /private/tmp,
+  notebook remains unexecuted for the user. Visually inspected the fixture plots.
+- Downloaded only tokenizer/config/chat-template files to ignored artifacts;
+  selected pair has identical 151,669-entry tokenizers and working chat formatting.
+  No open-model weights, substantial generation, or performance sweeps downloaded
+  or run. Next user action: open notebook 16 with `.venv-inference` and run the
+  model-loading and dialog cells; enable optional benchmarks when desired.
+
+## 2026-12-03 — Standalone target versus draft throughput
+
+- Added `compare_model_speeds` and notebook 16 section **Is the draft cheap enough?**
+  to time each loaded model independently on the same recorded prompt. Both generate
+  exactly 128 tokens by default, with EOS stopping disabled, fresh caches, warmups,
+  and alternating order over three repeats. Each follows its own greedy continuation.
+- Reports tok/s, ms/token, prefill/decode/first-token latency, and paired decode speed
+  ratio; added median/individual-repeat plots and `model-speeds.json` export. Kept
+  standalone token cost distinct from target block verification cost in the explanation.
+- Verification: nine offline tests passed, including equal output workloads, alternating
+  model order, timing arithmetic, input/context validation and the new plot. Notebook
+  cells compile and whitespace checks pass. Real-model comparison left for the user
+  in the notebook; no pretrained-weight downloads or real-model measurements run.
+
+## 2026-12-03 — Multilingual corpus and small Qwen-tokenizer MLA draft
+
+- Added `experiments/speculative/prepare_multilingual.sh` and a training config for
+  a fresh two-layer width-128 MLA draft, context 512, fused full attention, tied
+  embedding/readout. Target tokenizer IDs are copied from the inference target's
+  repository; its padded 151,936 output rows are preserved (151,669 named tokens).
+  Actual parameter count: 19,868,352. No prior 8k checkpoint is resumed.
+- Added multilingual disk-cache preparation through the existing prepare CLI:
+  exact token quotas and interleaved documents, batched Rust tokenization, bounded
+  streaming, progress every five seconds, per-source counts and resolved dataset
+  revisions in the completed manifest. Mix: English40/Russian20/Chinese15/
+  Spanish10/French5/German5/Arabic5 percent. English uses FineWeb-Edu sample-10BT
+  with a deterministic reserved document prefix; other languages use FineWeb2
+  official train/test splits. Sources linked in the short experiment README.
+- Cache holds 2,048,000,001 train tokens and 2,048,000 validation tokens (~8.2GB
+  token files). Training consumes 2.048B targets in 100,000 updates with effective
+  batch 20,480 targets; microbatch2×context512, accumulation20. Warmup/stable/end
+  cosine decay follows the recent small MLA recipe; stable checkpoints retained.
+- Added imported tokenizer provenance/byte-integrity checks and padded-vocabulary
+  support in MLX train/load. Save the original tokenizer bytes in the run rather
+  than reserializing: SHA-based resume/cache checks otherwise reject imported JSON
+  solely because serialization formatting changes. Added a compact-JSON tokenizer
+  padded-vocabulary train/save/load/resume regression covering this case.
+- Verification: six multilingual/tokenizer tests, two existing cache tests, eight
+  checkpoint tests and sixteen existing MLX training/generation tests passed.
+  Exact quotas, English holdout separation, exhaustion/incomplete-cache rejection,
+  reuse identity, EOS, stream cleanup and tokenizer provenance tested offline.
+  Production-shaped full-vocabulary compiled forward/backward/optimizer microbatch
+  passed on Metal: finite loss, 1.338 GiB peak allocation. Preparation and training
+  environments both use tokenizers0.22.2. Shell syntax, TOML budget arithmetic,
+  Python compilation and whitespace checks passed.
+- Full corpus streaming/download and 2B-target training are left for the user;
+  neither started. This is multilingual base pretraining. Target-trajectory
+  distillation and cached inference integration are subsequent work; acceptance
+  and speed for the new model are not yet measured.
+
+## 2026-12-03 — Fix multilingual preparation memory kill
+
+- Investigated the user's `zsh: killed` report. macOS kernel log at17:38:01 reports
+  `killing largest compressed process Python [80184] 63733 MB` after `no paging
+  space action`. This confirms memory-pressure SIGKILL rather than a keyboard
+  interrupt; leaked semaphore warning is abrupt-exit cleanup. Old train.bin stopped
+  at1,524,465,672bytes. Disk had649GiB free when checked.
+- Original builder kept seven remote streaming/Parquet iterators live. Parquet
+  defaults retain full row-group batches and prebuffer column reads; combined
+  reader, shuffle and encoded-document buffers were not suitably constrained.
+  Reworked preparation to tokenize one language at a time into local token and
+  document-length shards, then copy whole documents into the weighted mixed cache
+  using256KiB copy chunks. Final token quotas, split separation and document order
+  within each source are preserved.
+- Added text-only Parquet projection,64-row batches, disabled prebuffering and
+  buffered reads; reduced shuffle buffer1000→64 and tokenizer batch64→8, capped
+  tokenizer Rayon threads at4 in the wrapper. Explicitly close readers and release
+  unused Arrow buffers between languages. Progress prints process peak RSS.
+- Added atomic build state with frozen source revisions and completed-language
+  metadata. Reruns reuse completed languages/splits and restart unfinished source
+  or mixing work. Language staging is removed only after final manifest publication.
+  Staging temporarily adds~8.2GB disk use; instructions updated accordingly.
+- Preserved the original unrecognized partial cache by reversible rename to
+  `artifacts/data/fineweb-multilingual-qwen3-2b-tokens-interrupted-01`; no data deleted.
+  The unchanged wrapper command now has its intended destination available.
+- Verification:7 multilingual tests (including one-active-reader invariant and
+  interruption/restart),7 tokenizer tests (including actual local Parquet scanning
+  with the low-memory settings), and2 existing cache tests passed. Real streaming
+  smoke with English/Russian:8,192train+64val tokens peaked at0.533GiB; then a
+  131,072train+64val-token check using configured shuffle/tokenizer/Parquet buffer
+  sizes peaked at1.908GiB. Temporary smoke corpora removed by TemporaryDirectory.
+  Python compilation, shell syntax and whitespace checks passed. Full2B build not
+  restarted; user can rerun `./experiments/speculative/prepare_multilingual.sh`.
+
+## 2026-12-03 — Confirm completed corpus and clean successful CLI exit
+
+- User reported the semaphore warning again, this time after `Cache ready` with
+  peakRSS3.25GiB and no `killed` message. Verified the actual completed cache via
+  `open_cache`: identity matches current config/tokenizer, both binary sizes match
+  the manifest,2,048,000,001train tokens and2,048,000val tokens, expected language
+  counts. No rebuild or training was started.
+- Remaining warning came from the deliberate `os._exit(0)` Arrow-shutdown workaround
+  skipping multiprocessing atexit semaphore cleanup. Explicitly run CPython
+  multiprocessing's `_exit_function` before flushing and the final low-level exit;
+  retain the workaround avoiding Arrow's problematic interpreter destructors.
+- Verification: reran the normal preparation wrapper against the completed cache;
+  it reused the cache, printed `Cache ready`, exited0, and produced no semaphore
+  warning. No corpus tokens rewritten. User can proceed directly to training.
+
+## 2026-12-04 — Durable experiment registry and dense multilingual baseline
+
+- Added standard-library SQLite registry (`experiments/registry.sqlite3`, ignored)
+  and portable Git-trackable snapshot (`experiments/registry.json`) outside disposable
+  artifacts. Backfilled37 retained run invocations and103 measured100M-token loss
+  milestones from available metadata/CSV/checkpoint manifests; no model arrays loaded.
+  Nested checkpoint copies are not duplicate runs. Deleted archive metrics are not
+  reconstructed or invented. Existing artifacts/checkpoints were not modified.
+- Queryable run summaries retain architecture/dimensions/parameter count, complete
+  training/data config JSON, tokenizer/validation identity, resume source and historical
+  token-count provenance, final/best loss, invocation wall throughput, median throughput
+  between logged evaluations, status and artifact/checkpoint availability. Milestones
+  use first measured eval at/after each boundary, storing actual tokens and offset;
+  resumed invocations do not fabricate measurements before their observed range.
+- Resume counts prefer explicit historical totals, then checkpoint totals/parent
+  history, with legacy fixed-batch estimates labeled. Historical batch-size-change
+  branches now retain parent token budgets rather than multiplying all past steps
+  by the new batch. Validation fingerprint uses token-byte hash where available;
+  preserve it if corpus files are later deleted. Unknown legacy values stay null.
+- Both training loggers share automatic summary updates at eval and finalization for
+  project artifacts, plus explicit `LLM_EXPERIMENT_DB` override/off. DB failures warn
+  without aborting training. UUIDs in new run metadata survive moves; old IDs derive
+  from stable run metadata. New MLX metadata includes device properties and historical
+  targets before resume. Added sync/list/read-only-query/export/restore CLI; missing
+  DB automatically restores its adjacent JSON snapshot. Short instructions linked
+  from root README and speculative workflow.
+- Added dense GPT-style multilingual2B config: same Qwen vocabulary/context512,
+  width128/two blocks/tied weights, full fused MHA with two64-channel heads, standard
+ 4x GELU FFN and RoPE. Microbatch8/accumulation5 (vs MLA2/20); same20,480 targets
+  per update,100k updates, LR/token schedule, data/cache/validation. New output name
+  `gpt-mlx-dense-draft-qwen-multilingual-2b-*`. No corpus rebuild or full run started.
+- Verified old140k+ throughput exists and new MLA draft's last logged invocation
+  rate is35,745tok/s at30.72M targets. Vocabulary/output rows grew8,000→151,936;
+  this raises output projection/CE cost substantially, without establishing how much
+  of slowdown is due to attention/architecture. Registry rates include eval/sampling/
+  checkpoint overhead; they are not isolated training kernels or inference speed.
+- Verification:7 registry tests and16 existing MLX training/logging/generation tests
+  passed. Tested idempotent backfill/moves, artifact deletion, validation identity
+  preservation, explicit and reconstructed resume counts, milestone offsets, automatic
+  logger updates, JSON restore, and nonfatal DB errors. Dense full configured update
+  (five accumulation microbatches) on random IDs passed fused compiled forward/backward/
+  optimizer update:19,844,608params, finite loss,5.351GiB peak allocation. First cold
+  update~0.63s is a smoke result, not a steady-state throughput claim. GPU and CPU
+  device metadata serialization verified. Python/TOML/snapshot and whitespace checks
+  passed. User command and query examples are ready; full2B training left to user.
+
+## 2026-12-04 — Test the trained dense model as a cached speculative draft
+
+- Selected dense multilingual run checkpoint step34,000 /696,320,000 targets,
+  19,844,608params, valCE5.54517. Added inference-only CachedGPT adapter over the
+  existing training weights: per-layer trimmable KVCache, offset-aware full MHA,
+  RoPE/learned positions, unchanged LayerNorm/GELU/tied or μP readout. Training
+  forward/model files unchanged. Reject unsupported MLA/MoE/SWA/loop/sink configs.
+- `load_pair` now accepts a local run/checkpoint manifest as draft, validates token
+  mapping/encoding/decoding and padded output rows, retains immutable selected weights
+  path/checkpoint step/token provenance, and enforces the pair's minimum context.
+  Raw local tokenizer inherits target chat formatting and stop IDs. Fixed a false
+  tokenizer incompatibility: Transformers changes ByteLevel trim_offsets and serializes
+  unused ByteLevel decoder options differently. Normalize only offset-only metadata
+  and unused decoder options; still reject token mapping, prefix/regex, normalization
+  or actual decoding mechanism differences. English/Russian/Chinese/chat/numeric
+  examples produced identical target/local token IDs.
+- Notebook16 defaults to the trained dense run,128 response tokens,K2,64-token plot
+  bins, separate local-dense-draft output folder, context-aware probe sizes. Added a
+  native-results cell reading the saved32-token pilot, showing its recorded step,
+  standalone speeds, acceptance, output equality and speculative speedup. Local limit
+  is512 prompt+generated tokens; extended dialogs require a fresh conversation.
+  Notebook/module/experiment instructions updated; user should restart inference kernel.
+- Ran a small real-model pilot using already-cached4-bit Qwen3 4B target weights,
+  no downloads/training: one English KV-cache question,32-token outputs, one measured
+  repeat after warmup. Actual loaded draft's cached/chunked logits matched full
+  training forward exactly on this prompt (maxabs0). Both K2/K4 speculative outputs
+  matched target-only token IDs. Standalone target96.03tok/s(10.414ms/token), draft
+ 1179.31tok/s(0.848ms/token),~12.28x faster. K2 acceptance2/59=3.3898%, speedup0.8152x;
+  K4 acceptance2/116=1.7241%, speedup0.7262x. Thus low agreement outweighed the faster
+  draft on this short prompt; these are pilot measurements, not a broad benchmark.
+- Saved full pilot to ignored `artifacts/inference/local-dense-draft/smoke-check.json`.
+  Extended durable registry with `inference_benchmarks` summaries, exported/restored
+  alongside training summaries: distinct standalone inference throughput and speculative
+  metrics, checkpoint/token budget/parameter identity, prompt length, repeats and
+  output equality. Recorded both measured block sizes; repeated imports idempotent.
+  No raw prompt/output IDs in central DB. Refreshed training registry:38runs now include
+  the dense run; its100M milestones available from retained training logs.
+- Verification:14 offline inference tests passed (5local-adapter+9existing), covering
+  chunked prefill, cached per-token logits, rewind/replay, positional offsets, nonzero
+  μP readout, checkpoint load/provenance, invalid context/architectures, tokenizer
+  compatibility and speculative output vs uncached oracle.8registry tests passed,
+  including inference summary idempotency and portable snapshot recovery. All notebook
+  cells compile; whitespace checks pass. Full dialog/long-context sweep and additional
+  draft training left for the user.
+
+## 2026-12-04 — Commit accumulated experiment work
+
+- Reviewed the accumulated looped-model/tutorial, speculative inference/local draft,
+  multilingual corpus/configuration, memory/shutdown fixes, and durable experiment
+  registry changes. Portable summary JSON is included; checkpoints, corpus binaries,
+  virtual environments, SQLite working files and benchmark artifacts remain ignored.
+  Prior session log entries retained.
+- Full offline training-environment regression suite passed:114 tests,10 inference-only
+  skips. Separate inference environment:14 tests passed. Updated preparation CLI mocks
+  for the new tokenizer-validation dependency, and added a real named-semaphore check
+  verifying successful native-shutdown workaround cleanup without suppressing failures.
+  Changed notebook cells/configs parse; whitespace checks pass.
+- No additional training, large downloads or sweeps run for this commit. Full notebook
+  dialog/benchmark exploration and target-imitation draft training remain future work.
+  User requested a commit; no push requested.

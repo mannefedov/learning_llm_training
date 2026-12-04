@@ -11,6 +11,11 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+inference-mlx = [
+    "mlx-lm==0.32.2",
+    "matplotlib>=3.8",
+    "ipykernel>=6",
+]
 analysis = ["matplotlib>=3.8"]
 pretraining-mlx = [
     "numpy>=1.26",

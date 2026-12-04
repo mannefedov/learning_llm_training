@@ -18,6 +18,11 @@ rate. A quick check uses `steps = 5` and `eval_batches = 1`.
 
 ## Sequential training with a disk cache
 
+For a small MLA draft using the Qwen target tokenizer and a multilingual corpus,
+follow the [corpus preparation and training commands](../../../experiments/speculative/README.md).
+`[tokenizer].repo_id` lets preparation download an existing tokenizer JSON;
+`model_vocab_size` preserves a pretrained model's padded output vocabulary.
+
 Use this config for a fixed 200,000-step budget without random window sampling:
 
 ```sh

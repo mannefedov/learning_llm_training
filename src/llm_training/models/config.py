@@ -29,6 +29,7 @@ class GPTConfig:
     mla_qk_head_dim: int = 16
     mla_rope_head_dim: int = 8
     mla_v_head_dim: int = 16
+    loop_repeats: int = 1  # Reuse the stored block stack this many times.
 
     def __post_init__(self):
         if self.attention_architecture not in ("mha", "mla"):
@@ -105,6 +106,19 @@ class GPTConfig:
         if (self.position_encoding == "rope" and self.attention_architecture == "mha"
                 and (self.d_model // self.n_heads) % 2):
             raise ValueError("RoPE requires an even attention head dimension")
+        self.block_indices()  # Validate the recurrence setting after dimensions.
+
+    def block_indices(self, loop_repeats: int | None = None) -> tuple[int, ...]:
+        repeats = self.loop_repeats if loop_repeats is None else loop_repeats
+        if type(repeats) is not int or repeats < 1:
+            raise ValueError("loop_repeats must be a positive integer")
+        if repeats > 1 and self.parametrization != "standard":
+            raise ValueError("Looped transformers currently require standard parameterization")
+        return tuple(range(self.n_layers)) * repeats
+
+    @property
+    def effective_depth(self) -> int:
+        return len(self.block_indices())
 
     def attention_type(self, layer_index: int) -> str:
         return "full" if self.attention_types is None else self.attention_types[layer_index]

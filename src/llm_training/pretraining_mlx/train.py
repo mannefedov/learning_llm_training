@@ -240,6 +240,9 @@ def train(model: GPT, train_tokens, val_tokens, config: TrainConfig,
         generator.setstate(batch_rng_state)
     count = sum(p.size for _, p in tree_flatten(model.parameters()))
     print(f"Device: {mx.default_device()}; parameters: {count:,}")
+    if model.config.loop_repeats > 1:
+        print(f"Looped stack: {model.config.n_layers} stored blocks × "
+              f"{model.config.loop_repeats} passes = {model.config.effective_depth} block visits")
     with TrainingProgress(config.steps, start_step=start_step,
                           steps_per_epoch=epoch_steps if not data_start_step else None,
                           tokens_per_step=config.effective_batch_size * model.config.context_length,

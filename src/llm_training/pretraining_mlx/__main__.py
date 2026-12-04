@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict, replace
 import math
 from pathlib import Path
+import shutil
 
 from llm_training.runs import create_run_directory
 
@@ -43,7 +44,9 @@ def train_from_config(config_path: Path, resume: Path | None = None,
                          "optional sections: " + ", ".join(sorted(optional)))
     output_dir = Path(config["output"]["directory"])
     tokenizer = Tokenizer.from_file(config["tokenizer"]["path"])
-    model_config = GPTConfig(vocab_size=tokenizer.get_vocab_size(), **config["model"])
+    from llm_training.tokenization.pretrained import model_vocabulary_size
+    model_config = GPTConfig(vocab_size=model_vocabulary_size(tokenizer, config["tokenizer"]),
+                             **config["model"])
     train_config = TrainConfig(**config["training"])
     anneal = config.get("resume_anneal")
     if anneal_schedule is not None and (anneal_steps is None or anneal_schedule not in ("cosine", "staircase")):
@@ -157,12 +160,15 @@ def train_from_config(config_path: Path, resume: Path | None = None,
     print(f"Run directory: {output_dir}")
     (output_dir / "config.toml").write_text(config_text, encoding="utf-8")
     tokenizer_path = output_dir / "tokenizer.json"
-    tokenizer.save(str(tokenizer_path))
+    # Preserve the source bytes: resume/cache identity uses their SHA-256, and
+    # reserializing an imported tokenizer can change formatting without changing IDs.
+    shutil.copyfile(config["tokenizer"]["path"], tokenizer_path)
     metadata = {
         **environment_metadata(tokenizer_path),
         "backend": "mlx",
         "run_name": output_dir.name,
         "model_config": asdict(model_config),
+        "effective_depth": model_config.effective_depth,
         "training_config": asdict(train_config),
         "effective_batch_size": train_config.effective_batch_size,
         "tokens_per_update": train_config.effective_batch_size * model_config.context_length,
@@ -170,6 +176,7 @@ def train_from_config(config_path: Path, resume: Path | None = None,
         "checkpoint_config": asdict(checkpoint_config),
         "statistics_config": asdict(statistics_config),
         "start_step": start_step,
+        "tokens_before_start": tokens_before_start,
         "data_start_step": data_start_step,
         "resumed_from": str(resume.resolve()) if resume is not None else None,
         "data_config": config["data"],

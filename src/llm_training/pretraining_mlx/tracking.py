@@ -21,11 +21,13 @@ def environment_metadata(tokenizer_path: Path) -> dict:
         return result.stdout.strip()
 
     status = git_output("status", "--porcelain")
+    import mlx.core as mx
     return {
         "git_commit": git_output("rev-parse", "HEAD"),
         "git_dirty": None if status is None else bool(status),
         "python_version": platform.python_version(),
         "platform": platform.platform(),
+        "hardware": mx.device_info(),
         "library_versions": {
             package: version(package) for package in ("mlx", "tokenizers", "datasets")
         },

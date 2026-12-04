@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-inference/
 env/
 venv/
 ENV/
@@ -227,3 +228,6 @@ __marimo__/
 
 # Generated attention benchmark output
 /experiments/mlx_swa/results/
+
+# Query database; the portable experiment summary JSON is tracked.
+/experiments/registry.sqlite3*

@@ -18,7 +18,7 @@ class PrepareCliTests(unittest.TestCase):
                             '[model]\ncontext_length=5\n[cache]\ndirectory="unused-cache"\n')
             with patch("sys.argv", ["prepare", "--config", str(path)]), patch(
                 "llm_training.pretraining.token_cache.prepare_cache"
-            ) as prepare:
+            ) as prepare, patch("llm_training.tokenization.pretrained.ensure_tokenizer"):
                 main()
             self.assertEqual(prepare.call_args.args[4], 2 * 3 * 4 * 5 + 1)
 
@@ -38,13 +38,17 @@ import atexit
 from pathlib import Path
 import runpy
 import sys
+from multiprocessing import get_context
 from unittest.mock import patch
 
 config, marker, fail = sys.argv[1:]
+semaphore = get_context("spawn").Semaphore(1)
 atexit.register(lambda: Path(marker).write_text("normal shutdown"))
 sys.argv = ["prepare", "--config", config]
 error = RuntimeError("preparation failed") if fail == "True" else None
-with patch("llm_training.pretraining.token_cache.prepare_cache", side_effect=error):
+with patch("llm_training.pretraining.token_cache.prepare_cache", side_effect=error), patch(
+    "llm_training.tokenization.pretrained.ensure_tokenizer"
+):
     runpy.run_module("llm_training.pretraining_mlx.prepare", run_name="__main__")
 '''
                 result = subprocess.run([sys.executable, "-c", script, str(config), str(marker), str(fail)],
@@ -58,3 +62,4 @@ with patch("llm_training.pretraining.token_cache.prepare_cache", side_effect=err
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn("Cache ready: unused-cache", result.stdout)
                     self.assertFalse(marker.exists())
+                    self.assertNotIn("leaked semaphore", result.stderr)

@@ -21,6 +21,8 @@ def main():
     from llm_training.pretraining.token_cache import prepare_cache
 
     config = tomllib.loads(args.config.read_text(encoding="utf-8"))
+    from llm_training.tokenization.pretrained import ensure_tokenizer
+    ensure_tokenizer(config["tokenizer"])
     accumulation = config["training"].get("gradient_accumulation_steps", 1)
     if not isinstance(accumulation, int) or isinstance(accumulation, bool) or accumulation < 1:
         raise ValueError("gradient_accumulation_steps must be a positive integer")
@@ -45,6 +47,10 @@ if __name__ == "__main__":
     # and closed output files. Arrow 26 can deadlock in its native destructors
     # even after Python cleanup: https://github.com/apache/arrow/issues/45214
     # Avoid those destructors; never mask a preparation exception with success.
+    # os._exit also skips multiprocessing's atexit cleanup. Run that cleanup
+    # explicitly so named semaphore finalizers execute before the tracker exits.
+    from multiprocessing.util import _exit_function
+    _exit_function()
     sys.stdout.flush()
     sys.stderr.flush()
     os._exit(0)

@@ -25,6 +25,37 @@ from llm_training.tokenization.bpe import train_byte_level_bpe
 class CheckpointTests(unittest.TestCase):
     @patch("llm_training.tokenization.data.iter_dataset_texts",
            side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
+    def test_looped_training_resumes_identically_and_records_depth(self, texts):
+        with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
+            root = Path(temporary)
+            config = self.make_config(root)
+            config.write_text(config.read_text().replace('[model]\n', '[model]\nloop_repeats=3\n'))
+            save = CheckpointWriter.__call__
+
+            def interrupt(writer, step, optimizer, generator):
+                save(writer, step, optimizer, generator)
+                if step == 2:
+                    raise RuntimeError("interrupted")
+
+            with patch.object(CheckpointWriter, "__call__", interrupt):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    train_from_config(config)
+            resumed = train_from_config(config, resume=root / "run")
+            baseline = train_from_config(config)
+            for field in ("model", "optimizer"):
+                a = mx.load(str(resumed.parent / json.loads(resumed.read_text())[field]))
+                b = mx.load(str(baseline.parent / json.loads(baseline.read_text())[field]))
+                self.assertTrue(all(mx.array_equal(a[k], b[k]).item() for k in a))
+            metadata = json.loads((resumed.parent / "metadata.json").read_text())
+            self.assertEqual(metadata["effective_depth"], 6)
+            self.assertEqual(metadata["model_config"]["n_layers"], 2)
+            self.assertEqual(json.loads(resumed.read_text())["tokens_processed_total"], 32)
+            config.write_text(config.read_text().replace("loop_repeats=3", "loop_repeats=2"))
+            with self.assertRaisesRegex(ValueError, "model configuration"):
+                train_from_config(config, resume=root / "run")
+
+    @patch("llm_training.tokenization.data.iter_dataset_texts",
+           side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
     def test_stable_checkpoint_survives_decay_and_resumes_without_decay(self, texts):
         with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
             root = Path(temporary)
@@ -60,6 +91,31 @@ class CheckpointTests(unittest.TestCase):
     def setUp(self):
         self.device = mx.default_device()
         mx.set_default_device(mx.cpu)
+
+    @patch("llm_training.tokenization.data.iter_dataset_texts",
+           side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
+    def test_padded_target_vocabulary_trains_and_reloads(self, texts):
+        from tokenizers import Tokenizer
+        from llm_training.pretraining_mlx.generate import load_checkpoint
+        with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
+            root = Path(temporary)
+            config = self.make_config(root, steps=2)
+            path = root / "tokenizer.json"
+            path.write_text(json.dumps(json.loads(path.read_text()), separators=(",", ":")) + "\n")
+            source = tomllib.loads(config.read_text())["data"]
+            prepare_cache(root / "compact-cache", source, path, "<|endoftext|>", 41)
+            config.write_text(config.read_text().replace(str(root / "cache"), str(root / "compact-cache")))
+            size = Tokenizer.from_file(str(root / "tokenizer.json")).get_vocab_size() + 8
+            config.write_text(config.read_text().replace(
+                'eos_token="<|endoftext|>"', f'eos_token="<|endoftext|>"\nmodel_vocab_size={size}'))
+            checkpoint = train_from_config(config)
+            model, tokenizer, _ = load_checkpoint(checkpoint.parent, device="cpu")
+            self.assertEqual(model.config.vocab_size, size)
+            self.assertEqual(model(mx.array([[1, 2]]))[0].shape[-1], size)
+            self.assertLess(tokenizer.get_vocab_size(), size)
+            self.assertEqual((checkpoint.parent / "tokenizer.json").read_bytes(), path.read_bytes())
+            config.write_text(config.read_text().replace("steps=2", "steps=4"))
+            train_from_config(config, resume=checkpoint.parent)
 
     def tearDown(self):
         mx.set_default_device(self.device)

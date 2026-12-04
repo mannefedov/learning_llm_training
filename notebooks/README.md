@@ -24,6 +24,8 @@ the loss notebook also detects when the kernel starts inside `notebooks/`.
 | [12 — Mixture of experts](12_moe_tutorial.ipynb) | Follow routing, expert mixing and balancing, then train a tiny MoE |
 | [13 — Latent attention](13_mla_tutorial.ipynb) | Build MLA projections, decoupled RoPE and compressed-cache decoding, then train a tiny GPT |
 | [14 — Einsum](14_einsum_tutorial.ipynb) | Build index notation from small arrays through attention and the MLA contractions |
+| [15 — Looped transformers](15_looped_transformer_tutorial.ipynb) | Reuse a block stack, trace shared gradients, and train a small recurrent-depth GPT |
+| [16 — Speculative decoding](16_speculative_decoding.ipynb) | Chat with an open-model target/draft pair; plot acceptance against context length and measure speed |
 
 Install the extras needed by your notebook:
 
@@ -36,3 +38,4 @@ set `selected_names` to the run folders you want, or leave it empty for all runs
 Notebook 08 runs a small synthetic width check in the MLX environment. The
 proxy LR sweep is a separate command in `experiments/mup_transfer/README.md`.
 Notebook 09 includes saved plots and reruns with only the analysis extra.
+Notebook 16 uses the separate [inference environment](../src/llm_training/inference/README.md).

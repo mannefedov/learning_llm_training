@@ -44,14 +44,20 @@ def prepare_cache(directory: Path, data_config: dict, tokenizer_path: Path,
     limit. With allow_short_train, a smaller source becomes a reusable epoch.
     Publish a manifest only after both splits finish.
 
-    Interrupted caches are never silently reused or overwritten. Preparation
-    must be restarted in a new directory; resume is not implemented.
+    Interrupted single-source caches need a new directory. Language mixtures
+    checkpoint completed language files and restart only unfinished work.
     """
     from tokenizers import Tokenizer
     from llm_training.tokenization.data import iter_dataset_texts
 
     if train_token_limit < 2:
         raise ValueError("Training token budget must include at least one input/target pair")
+    if "sources" in data_config:
+        if after_cache is not None:
+            raise ValueError("Continuation-cache preparation is not supported for language mixtures")
+        from .multilingual_cache import prepare_multilingual_cache
+        return prepare_multilingual_cache(directory, data_config, tokenizer_path,
+                                          eos_token, train_token_limit)
     identity = cache_identity(data_config, tokenizer_path, eos_token)
     if (directory / "manifest.json").exists():
         train_tokens, _, _ = open_cache(directory, identity)

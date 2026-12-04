@@ -61,6 +61,8 @@ while training continues.
 | Mac / MLX | [Train, sample, and configure generation](src/llm_training/pretraining_mlx/README.md) |
 | PyTorch | [Train on CUDA, MPS, or CPU](src/llm_training/pretraining/README.md) |
 | Models | [GPT implementations](src/llm_training/models/README.md) |
+| Open-model inference | [Speculative decoding and dialog notebook](src/llm_training/inference/README.md) |
+| Experiment summaries | [Query sizes, throughput, and token-budget losses](src/llm_training/experiments/README.md) |
 | Notebooks | [Tokenization, generation, and loss plots](notebooks/README.md) |
 | Post-training | [Current status](src/llm_training/post_training/README.md) |
 

@@ -71,7 +71,8 @@ class GPT(nn.Module):
             if parameter.ndim >= 2:
                 # Smaller residual projections match gpt.py initialization.
                 residual = path.endswith(("attention.proj.weight", "mlp.layers.2.weight", "mlp.down.weight"))
-                std = 0.02 / math.sqrt(2 * config.n_layers) if residual else 0.02
+                # Use executed depth for the residual initialization heuristic.
+                std = 0.02 / math.sqrt(2 * config.effective_depth) if residual else 0.02
                 if config.parametrization == "mup":
                     # μP uses an independent, zero-initialized readout. Input
                     # embeddings retain their fixed scale across widths.
@@ -87,7 +88,7 @@ class GPT(nn.Module):
         self.update(tree_map_with_path(initialize, self.parameters()))
 
     def __call__(self, input_ids, targets=None, *, activation_observer=None,
-                 routing_observer=None, include_aux_loss=False):
+                 routing_observer=None, include_aux_loss=False, loop_repeats=None):
         if input_ids.ndim != 2 or not 1 <= input_ids.shape[1] <= self.config.context_length:
             raise ValueError("input_ids must have shape (batch, time) within context_length")
         x = self.token_embedding(input_ids)
@@ -96,16 +97,22 @@ class GPT(nn.Module):
         if activation_observer is not None:
             activation_observer("embedding", x)
         balance_losses = []
-        for index, block in enumerate(self.blocks):
+        # A repeated index calls the same module on the updated hidden state.
+        # Keep the full graph so all visits contribute to its weight gradients.
+        block_indices = self.config.block_indices(loop_repeats)
+        for visit, index in enumerate(block_indices):
+            block = self.blocks[index]
+            name = (f"loops.{visit // self.config.n_layers}.blocks.{index}"
+                    if len(block_indices) > self.config.n_layers else f"blocks.{index}")
             def routing(values):
                 if include_aux_loss:
                     balance_losses.append(values["balance_loss"])
                 if routing_observer is not None:
-                    routing_observer(f"blocks.{index}", values)
+                    routing_observer(name, values)
 
             x = block(x, activation_observer=(
                 None if activation_observer is None else
-                lambda name, value: activation_observer(f"blocks.{index}.{name}", value)),
+                lambda component, value: activation_observer(f"{name}.{component}", value)),
                 routing_observer=routing if include_aux_loss or routing_observer is not None else None)
         x = self.final_norm(x)
         if activation_observer is not None:
@@ -124,11 +131,14 @@ class GPT(nn.Module):
                 loss = loss + self.config.moe_aux_loss_coef * mx.mean(mx.stack(balance_losses))
         return logits, loss
 
-    def generate(self, input_ids, max_new_tokens: int, temperature: float = 1.0, *, key=None):
+    def generate(self, input_ids, max_new_tokens: int, temperature: float = 1.0, *, key=None,
+                 loop_repeats=None):
         if not math.isfinite(temperature) or temperature < 0 or max_new_tokens < 0:
             raise ValueError("temperature must be finite and nonnegative; max_new_tokens nonnegative")
+        if loop_repeats is not None:
+            self.config.block_indices(loop_repeats)
         for _ in range(max_new_tokens):
-            logits, _ = self(input_ids[:, -self.config.context_length:])
+            logits, _ = self(input_ids[:, -self.config.context_length:], loop_repeats=loop_repeats)
             if temperature == 0:
                 next_id = mx.argmax(logits[:, -1], axis=-1)[:, None]
             else:

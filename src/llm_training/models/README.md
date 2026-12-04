@@ -217,3 +217,27 @@ similar total parameter count. Its four-expert/top-2 FFNs use hidden width
 three-local/one-full pattern. The config controls the full-corpus token budget,
 warmup, stable phase and end decay. It starts fresh with standard parameterization.
 Results go to `artifacts/pretraining/gpt-mlx-moe-mla-gpt2-dims-swa32-flash-2b-*`.
+
+## Looped transformer (MLX)
+
+Open [notebook 15](../../../notebooks/15_looped_transformer_tutorial.ipynb) for
+the shared-weight unroll, gradients, parameter/depth comparison and tiny training
+example. Start a 150M-token corpus experiment using the existing tokenizer/cache:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer PYTHONPATH=src \
+  .local/venv-mlx-swa/bin/python -m llm_training.pretraining_mlx \
+  --config configs/pretraining/sequential_gpt_mlx_looped_width64_150m.toml
+```
+
+Results go to `artifacts/pretraining/gpt-mlx-looped-width64-150m-*`.
+`sequential_gpt_mlx_looped_tiny.toml` is a shorter 1,000-update smoke config.
+Set `[model].loop_repeats` to control the shared-stack passes. `n_layers` counts
+stored blocks, so two blocks with three passes execute six block visits.
+The final-pass loss backpropagates through every visit. Weight statistics count
+each shared tensor once; activation and routing logs distinguish the visits.
+
+This fixed-loop version supports standard parameterization and the existing
+MLX attention/MoE options. It uses no learned halting or intermediate exit loss.
+To compare inference budgets, add `--loop-repeats N` to the standalone generation
+command; this leaves checkpoint weights and training settings unchanged.
