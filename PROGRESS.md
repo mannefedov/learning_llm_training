@@ -2450,3 +2450,346 @@ Update this log before pushing work.
 - No additional training, large downloads or sweeps run for this commit. Full notebook
   dialog/benchmark exploration and target-imitation draft training remain future work.
   User requested a commit; no push requested.
+
+## 2026-12-04 — Research tiny-model recipes and quantized training on Metal
+
+- Researched TinyStories (https://arxiv.org/abs/2305.07759), MobileLLM
+  (https://proceedings.mlr.press/v235/liu24ce.html), SmolLM2-135M's model card,
+  MiniCPM, textbook-style data, and the newly released Olmicro paper
+  (https://allenai.org/papers/olmicro). Distinguish coherent narrow-domain
+  generation at millions of parameters from broadly capable small models trained
+  on hundreds of billions/trillions of tokens. Suggested a compact-vocabulary,
+  deeper dense TinyStories baseline; these are proposed experiments, not local results.
+- Inspected latest dense-draft config/metadata: tied vocabulary table has
+  151,936 × 128 = 19,447,808 of 19,844,608 parameters (~98%); multilingual
+  web training and shared target vocabulary serve a different goal from tiny
+  standalone story generation. Recorded hardware is M5 Pro, 48GiB unified memory.
+- Checked upstream MLX/MLX-LM source/docs: QLoRA trains adapters over frozen
+  packed weights; QQLinear supports differentiable NVFP4/MXFP8 computation while
+  retaining higher-precision training weights; BitNet also retains master weights.
+  Learned quantization/DWQ improves existing-model quantization. Q-GaLore genuinely
+  reduces training state but its published implementation is PyTorch/bitsandbytes,
+  not a ready MLX/Metal trainer. Adafactor is available in upstream MLX.
+  Sources: https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md,
+  https://github.com/ml-explore/mlx/blob/main/python/mlx/nn/layers/quantized.py,
+  https://arxiv.org/abs/2504.12285, https://github.com/VITA-Group/Q-GaLore.
+- No models downloaded, training/benchmarks run, dependencies installed, or training
+  code/configs changed. Existing unrelated working-tree edits preserved. Actual
+  Metal QQLinear speed/memory and larger-model fit remain unmeasured; recommend
+  profiling before claiming training gains. Findings delivered in chat only.
+
+## 2026-12-04 — Add a deeper dense model with the existing Qwen tokenizer
+
+- User wants ordinary pretraining without distillation while retaining tokenizer
+  compatibility for potential later speculative decoding. Added
+  `configs/pretraining/sequential_gpt_mlx_dense_depth16_qwen_multilingual_2b.toml`:
+  16 independent blocks instead of 2; retain width128/two heads, full fused MHA,
+  RoPE, standard parameterization and existing tied embedding/readout. Existing
+  residual projection initialization already scales with depth; no model-code edit.
+- Preserve complete tokenizer/vocabulary, multilingual cache/data, context512,
+  microbatch8/accumulation5, 2.048B-target budget and LR schedule. Separate fresh-run
+  output prefix `gpt-mlx-dense-depth16-qwen-multilingual-2b-*`. New description
+  explains the depth comparison and baseline hyperparameter choices. Analytic
+  parameter counts: 19,844,608 baseline vs22,620,416 deeper; embedding table remains
+  19,447,808. Greater depth adds serial computation; throughput/quality unmeasured.
+- Updated speculative experiment README with exact command/output location and
+  same-token loss/sample comparison. Removed the prescribed distillation next step.
+- Verification:4 existing experiment-description tests pass; parsed/validated both
+  GPT configs and asserted only depth differs in model fields, all data/tokenizer/
+  training settings match, outputs differ, and effective batch remains20,480.
+  No training, GPU benchmark, corpus rebuild or downloads run. User should launch
+  the documented training command and inspect milestone losses/samples and tok/s.
+
+## 2026-12-04 — Explain diffusion language modeling and decoding speed
+
+- Researched masked diffusion training/generation (https://arxiv.org/abs/2406.07524,
+  https://arxiv.org/abs/2502.09992) and caching/parallel decoding in Fast-dLLM
+  (https://arxiv.org/abs/2505.22618; https://nvlabs.github.io/Fast-dLLM/v2/).
+  Explain repeated block denoising, token-dependency/quality tradeoffs and cache
+  invalidation; fewer serial iterations do not establish lower wall time. Fast-dLLM
+  v2 reports up to2.5x vs AR in its benchmarks, not a local Metal measurement.
+- No implementation, training or benchmarks requested/run. Existing tokenizer can
+  remain, but diffusion needs a masking convention, attention/objective changes and
+  its own sampler; the current causal checkpoint cannot use it unchanged.
+
+## 2026-12-04 — Require experiment descriptions in training configs
+
+- Added project guidance requiring a nonempty top-level training `description`
+  covering intent/question, overall architecture and main hyperparameter rationale,
+  including reused baselines. Descriptions must change with the experiment.
+- Added intent/architecture/hyperparameter-choice descriptions to33 existing current
+  training configs. The concurrently added depth16 config already contains a description;
+  all34 current training TOMLs validate. Preserved parallel research/depth16 edits and
+  session entries. Historical saved artifact configurations were not rewritten.
+- Both training CLIs now require a description for fresh runs and save it into metadata;
+  full config persistence carries it into checkpoints. MLX legacy checkpoint resumes
+  remain supported without a description. Updated fresh-run test fixtures accordingly.
+- Added queryable `runs.description` and `description_source` fields, shown by registry
+  list. Existing SQLite databases add columns automatically; old JSON snapshots restore
+  with nullable descriptions. Retain existing known descriptions when later imports
+  have none. Backfill from metadata/saved config or an unambiguous exact match of all
+  saved settings against a described repo config (ignore only description/output path),
+  recording the source. Never infer intent merely from a related filename.
+- Registry refresh currently contains40 retained runs,23 with sourced descriptions;
+  unmatched historical intent remainsnull. Portable snapshot updated. Existing
+  milestones and inference summaries retained. Added short config example and
+  registry/CLI instructions without expanding the root walkthrough.
+- Verification: full offline regression suite passed119 tests, with10 inference-only
+  skips. Tests cover new-run validation, all current config descriptions, registry schema
+  migration/retention/export/restore, saved-config backfill, both backends' metadata,
+  and description-free legacy resume. TOML and whitespace checks passed. No training,
+  model downloads or sweeps launched for this change. Not committed in this turn.
+
+## 2026-12-09 — Local live training dashboard
+
+- Added `python -m llm_training.monitoring`: read-only standard-library localhost
+  HTTP server, browser dashboard and locally served Plotly bundle. Optional monitoring
+  extra installed in .venv (Plotly6.9.0); training environments need no plotting/server
+  dependency. Server binds127.0.0.1, supports root/run selection, port and retained-point
+  limits, and never loads model weights or corpus arrays. Launched at127.0.0.1:8766
+  for the user; no training restarted or launched.
+- Viewer polls every2s, compares up to4 runs, plots train/validation loss, interval and
+  cumulative wall throughput, LR, pre-clip gradient norms/clip scale, tensor weight/
+  gradient/update RMS and arbitrary numeric diagnostic channels (including logged
+  noise/activation/logit probes). Step/absolute-target axes, EMA, log loss, pan/zoom,
+  reset/follow, pause, samples/intent/provenance and visible-data JSON export. Validation
+  and probe values appear only when measured. Loss comparison warns on different
+  tokenizer/data settings. Last metric-write age is distinct from viewer connectivity;
+  metadata status does not establish process liveness.
+- Incremental CSV/JSONL readers retry incomplete final lines, reset on truncation or
+  rotation, retain bounded records, and normalize resumed token budgets. Scalar keys
+  interned; API sends only selected diagnostic channels plus a channel catalogue,
+  avoiding retransmission of every tensor scalar every poll. Sample tail bounded32KiB.
+  HTTP only serves registered runs/fixed assets. UI uses textContent for samples and
+  metadata. Plotly UI revision remains stable after user zoom; unchanged select options
+  are retained to avoid resetting dropdowns on live refresh.
+- Both training backends automatically flush `live.jsonl` on first/final update and
+  every10updates by default. Records use existing loss/gradient norm, LR, wall metrics,
+  total historical targets and clipping scale; no extra validation or gradient probes.
+  Optional `[monitoring] every=N`,0disables. Cadence validated/saved in metadata and
+  registry environment JSON. Frequent live records bypass the summary-registry update
+  path. Existing running processes remain viewable at their original logging cadence;
+  new scalar cadence takes effect on a new/restarted process.
+- Verification: full offline training suite passed123tests with10inference-only skips.
+ 21focused PyTorch/MLX training tests passed after adding assertions for live.jsonl
+  steps, historical token totals and gradient values.4monitoring tests cover scalar
+  configuration/disable, partial writes, retention/truncation, selected channels,
+  resume normalization, sample handling, HTTP refresh and path restrictions. Node
+  client fixture tests six plots, displayed values/token axes, zoom/follow preservation
+  after another poll, and pause. JS/Python syntax and whitespace checks passed.
+- Real server HTTP checked40run listings and depth16 run's17eval/statistics rows with
+ 1384available diagnostic channels. Local Plotly asset served200 (~4.85MB). Browser
+  automation host was unavailable; native Chrome binding also timed out. Visual/browser
+  rendering was therefore not verified; client behavior tested with DOM/Plotly fixtures.
+  Root/stage README links and short monitoring workflow/config instructions added.
+  Existing unrelated working-tree config/registry/progress changes preserved.
+
+## 2026-12-09 — Clarify sparse diagnostic time series
+
+- User screenshot showed isolated points, ambiguous axes, and a collapsed tensor
+  selector. Inspected selected depth16-02 run: statistics records only at steps0/1,
+  live scalars through step350, detailed statistics cadence500. Update/gradient values
+  are absent at step0; each plotted selected diagnostic has one usable point at step1.
+  Embedding update RMS at step1 is9.557943e-7, not zero. No training settings changed.
+- Fixed Plotly axis titles to object/text form so training-progress units are actually
+  displayed. Added y-axis titles/scientific ticks, shared nonnegative observed-progress
+  x ranges, sensible relative ranges for constant/single-point values, and zero/one
+  measurement annotations. Small series show markers and lines once multiple actual
+  points exist; no synthetic/interpolated measurements added.
+- Added per-channel measurement counts, latest step/value and next statistics/noise
+  probe cadence. Stopped metadata statuses are labeled instead of promising another
+  record. Fixed tensor/measurement controls with labeled grid columns and mobile
+  stacking; selected full tensor name exposed via hover title.
+- Verification: Node client checks now cover Plotly title structure, nonnegative
+  progress range, tiny RMS scaling, single-point/cadence messages, and transition to
+  a two-point time series, in addition to pause and preserved zoom. JS syntax and
+  whitespace checks pass. Existing dashboard server serves changed static assets;
+  user should refresh browser. No restart, extra probes, or training run launched.
+
+### 2026-12-09 — Highlight hovered dashboard measurements
+
+- Replaced Plotly's arrow labels with a white-ringed point on the hovered curve
+  and a bounded plain-text tooltip. Labels identify the measurement, token count
+  in millions (or optimizer step), recorded step, run, and train-loss EMA setting.
+- Hover coordinates use the selected trace's axes, including logarithmic and
+  secondary axes. Labels and points clear on unhover, zoom/pan, and data refresh.
+- Verification: Node client checks pass with added hover position, labeled EMA
+  value/progress/step, and unhover assertions; JS syntax and git diff whitespace
+  checks pass. Browser visual verification remains unavailable. Refresh the open
+  dashboard to load the updated static assets; training needs no restart.
+
+### 2026-12-09 — Parameter dynamics overview and linked heatmap
+
+- Added a full-width parameter overview: embeddings, attention, MLPs/experts,
+  normalization, routers, and other tensors. Default relative-update curves show
+  medians and 10–90% bands across tensors; optional pooled RMS weights squared
+  values by element count. Pooled relative updates use group update RMS divided
+  by group weight RMS. Matching recorded weights and biases are included.
+- Added a layer-ordered, vertically scrollable/resizable tensor/time heatmap with
+  selectable run, shared metric and name filter, log/linear color scales, actual
+  values on hover, and clickable rows opening individual tensor histories.
+  Undefined values remain gaps; log views omit zeros. Heatmaps retain endpoints
+  when sampling to 250 columns; summary curves use all retained records.
+- API optionally returns one whitelisted tensor metric plus pooling inputs;
+  existing diagnostic channel filtering remains available. No training changes,
+  dependencies, probes, or extra GPU work. Updated viewer instructions and
+  restarted the existing localhost:8766 dashboard (session 60189).
+- Verification: five Python reader/API/HTTP tests pass. Node client checks cover
+  eight plots, quantiles, element-weighted RMS and relative-update math, natural
+  layer order, log heatmap/raw hover values, click-to-history, pooled toggle,
+  empty filter results, hover, pause, and preserved zoom. JS syntax and whitespace
+  checks pass. Loaded real depth16-02 logs: 195 relative-update tensors across 11
+  snapshots at inspection; reductions produce finite grouped medians/RMSs.
+- Browser access host remains unavailable, so interactive visual QA is unverified.
+  User: refresh the dashboard, inspect the overview and click heatmap rows. No
+  training restart required. Layer-at-a-selected-step profile remains a possible
+  later addition; this change implements the agreed summary and heatmap first.
+
+### 2026-12-09 — Compact parameter heatmap scale
+
+- Replaced the full-height Plotly colorbar with a horizontal HTML scale above
+  the heatmap's scroll area. It stays visible during internal scrolling, uses
+  five labeled ticks in actual measurement units, and shares exact color stops
+  and bounds with the heatmap. Removed the unused right-hand colorbar margin.
+- Legend handles log/linear and constant ranges, and hides for empty results.
+  Updated viewer instructions. Node client checks (including scale endpoints,
+  shared colors and empty-state visibility), JS syntax and whitespace checks pass.
+  Visual QA remains unavailable; refresh the dashboard to load static changes.
+
+### 2026-12-09 — Distinct curve colors and graph help
+
+- Replaced dashed/dotted curve differentiation with solid lines and distinct
+  colors for train/validation, interval/average throughput, gradient summaries
+  and clipping, and each run/group pair in parameter summaries. Extended the
+  palette to cover four runs × six groups; percentile shading matches its line.
+- Added hidden-by-default ⓘ explanations for all eight charts, accessible on
+  hover and keyboard focus. Explain measurements, axes, sampling, and relevant
+  patterns to inspect; heatmap help also clarifies parameter-free MLP layer 1.
+  Tooltips anchor to the heading to stay within the panel on narrow screens.
+- Verification: Node client checks pass, including solid and distinct colors
+  within multi-series graphs and unique accessible help links for all charts.
+  JS syntax and git diff whitespace checks pass. Browser visual QA remains
+  unavailable. User: refresh the dashboard; no server or training restart needed.
+
+### 2026-12-09 — Separate gradient norms from clipping
+
+- Split the dual-axis graph into stacked gradient-norm and clipping charts.
+  Norms retain raw and interval-mean series, with per-run horizontal reference
+  lines for positive configured grad_clip thresholds. Clipping shows sampled
+  scale and logged interval.clipped_fraction on one bounded 0–1 scale (with top
+  padding). No synthesized clipping-frequency estimates or additional probes.
+- Both plots share follow bounds and synchronize manual x-axis pan/zoom/reset.
+  Added clipping hover help, updated norm explanation and viewer instructions;
+  retained distinct solid-line colors and existing measurement tooltips.
+- Verification: Node client checks pass for nine charts, no secondary norm axis,
+  threshold value, separate scale/fraction values, bounded clipping axis, initial
+  shared bounds and bidirectional zoom/reset synchronization, plus prior checks.
+  JS syntax and git diff whitespace checks pass. Browser visual QA remains
+  unavailable. Refresh the dashboard; no server or training restart needed.
+
+### 2026-12-09 — Clip-scale interval medians and explicit curve explanations
+
+- Clipping now defaults to median sampled clip scale and a matching 10–90% band,
+  alongside the logged fraction clipped. Raw samples are initially legend-only.
+  Quantiles use retained live-log samples grouped by actual statistics boundaries;
+  empty intervals stay gaps, resumed start samples are excluded, and the current
+  tail is marked partial. Without boundaries, use cadence windows ending at
+  recorded samples. Hover shows sample count, step bounds, and partial status.
+- Rewrote gradient help as explicit explanations of pre-clip norm, interval mean
+  over all updates, and configured threshold; clipping help explains each line,
+  band, strength versus frequency, sampling and retained/partial coverage.
+- Verification: Node client checks pass with added interval boundary, quantile,
+  empty-window, partial-tail, resumed-start, raw visibility and band assertions;
+  JS syntax and whitespace checks pass. Real depth16-02 logs reduce successfully:
+  latest complete interval at step 23500 has 50 samples, median scale ~0.761;
+  current partial interval at step 23940 has 44 samples, median ~0.731.
+  Browser visual QA remains unavailable. Refresh dashboard; no training or server
+  restart needed. No new GPU probes or training-logging changes.
+
+### 2026-12-09 — Resume-aware branch visualizations
+
+- Added default-enabled Show parent history & forks. Resume metadata resolves
+  registered parent run IDs (including stable/snapshot checkpoint paths and moved
+  roots), fork optimizer step and normalized historical token count. Ancestor
+  payloads are clipped at each source fork, recurse with cycle/depth protection,
+  and never load model weights or follow arbitrary URL/metadata file paths.
+  --run viewers discover available ancestors in sibling run directories too.
+- Client deduplicates common ancestor history, draws automatic parents in gray,
+  preserves selected branch colors, and marks fork positions across scalar and
+  parameter-summary plots. Parent explicitly selected = full continued control
+  trajectory. Scalar curves anchor only to exact measured fork values; train EMA
+  inherits parent state using the same logged channels as the parent curve.
+  Heatmaps/cards/samples remain focused on selected runs. Threshold reference
+  lines are limited to each run's observed span in branch mode.
+- Sidebar lists lineage and reports missing/retained-away parent histories.
+  Absolute token coordinates remain correct across changed accumulation/batches.
+  Export retains ancestor payloads. Turning branch view off restores independent
+  comparisons; no training instrumentation or new dependencies.
+- Verification: six Python tests pass (HTTP/assets, snapshot ancestry, cutoffs,
+  effective-batch change, --run family, unavailable parent, cycles, prior reader
+  checks). Node checks pass for shared-parent union, explicit-parent control,
+  exact anchor/no invented missing anchor, EMA continuity, fork marker positions,
+  branch toggle, and prior nine-chart interactions. JS syntax/whitespace pass.
+  Real anneal-3000 lineage resolves fork step 100000 / 2.048B targets and two
+  ancestors; parent eval histories end exactly at steps 100000 and 15000.
+- Restarted localhost:8766 dashboard with new API (session 76712). Browser host
+  remains unavailable, so visual QA is unverified. User: refresh, select up to
+  four branches, optionally include the parent control; no training restart.
+
+### 2026-12-09 — Matched 1,000-step clipping continuation configs
+
+- Latest interrupted dense-depth16 multilingual run is -2b-02; immutable source
+  checkpoint is checkpoints/step-000025500/checkpoint.json at 522.24M targets.
+  Added sequential_gpt_mlx_dense_depth16_clip{1,2}_1k.toml with intent/architecture/
+  rationale descriptions and distinct outputs. Both target absolute step 26500
+  (+1000 updates / 20.48M targets); only experimental difference is grad_clip 1
+  versus 2. Preserve architecture, Adam state, data position/seed, batch 20480,
+  LR .001, original warmup and 80k–100k decay horizon, and logging/eval settings.
+- Added explicit --allow-grad-clip-change resume override; ordinary resumes still
+  reject clipping mismatches. Override requires --resume and bypasses only the
+  grad_clip compatibility check. Updated short resume instructions.
+- Verification: all ten tiny MLX checkpoint/resume tests pass outside sandbox
+  (Metal access required), including new default-rejection/opt-in, source intact,
+  preserved start step/metadata, continued normal resume and other-setting guard
+  checks. Parsed both configs and compared against source checkpoint config:
+  only descriptions, output, total steps and the intended threshold differ.
+  Confirmed immutable manifest/model/optimizer files exist. Actual 1k branches
+  remain unrun for the user; launch both sequentially from that same snapshot and
+  compare equal-token validation plus clip-scale medians/fractions in dashboard.
+
+### 2026-12-09 — Full-window graph mode
+
+- Added Full screen / Exit full screen controls to all nine charts. A viewport
+  overlay reuses the same Plotly element, fills available height for scalar plots,
+  preserves chart state/live updates and dashboard layout space, and restores
+  the dashboard with Escape or the toggle. Explicit Plotly resize runs on entry
+  and exit; normal resize support remains active.
+- Heatmap fullscreen retains its compact legend and scrollable natural row height.
+  Clicking a tensor exits heatmap fullscreen before opening its detailed history.
+  Added dialog labels, focus return, keyboard focus containment, background scroll
+  lock, and visible chart titles in expanded mode. Updated viewer instructions.
+- Verification: Node client checks pass for expansion/collapse, resize, Escape,
+  focus containment, preserved expanded state/zoom revision through polling,
+  heatmap toggling and click-to-history exit. HTML structure check confirms all
+  nine chart wrappers and heatmap legend containment; JS syntax/whitespace pass.
+  Browser visual QA remains unavailable. Refresh dashboard; static-only changes
+  require no server/training restart.
+
+### 2026-12-10 — Save monitoring and experiment-tracking progress
+
+- Reviewed pending changes for commit/push: required training-config descriptions
+  and registry provenance/export; dense multilingual depth16 config and matched
+  clipping continuations; explicit clipping-change resume override; inexpensive
+  live logging in both training loops; local dashboard with parameter summaries,
+  heatmaps, clip quantiles, branch lineage, hover explanations and fullscreen.
+- Final verification: offline Python suite ran 126 tests successfully, with 10
+  skipped (116 passed). Node dashboard client checks pass, all three JavaScript
+  modules pass syntax checks, all 36 training configs have descriptions, and git
+  diff whitespace checks pass. Artifacts, local environments, caches and SQLite
+  database remain ignored; portable experiment summary JSON is included.
+- User has run the clipping branches; their displayed short-run losses overlap
+  despite substantially different clipping frequencies. No new substantial run,
+  evaluation, corpus download or notebook execution launched during this save.
+- Remaining: browser automation is unavailable for visual QA; continue reviewing
+  exact equal-token validation metrics before selecting the next experiment.
+  Local dashboard remains running on localhost:8766 (session 76712).

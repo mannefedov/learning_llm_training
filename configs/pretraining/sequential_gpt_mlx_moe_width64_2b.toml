@@ -1,3 +1,13 @@
+description = """
+Intent: Explore sparse expert routing and compare the capacity and training behavior of a small
+MoE with the earlier dense models.
+Architecture: 2 stored blocks, width 64, 4 heads, context 256; multi-head attention, 4 FFN
+experts with top-2 routing, rope positions, tied embedding/readout.
+Hyperparameter choice: Retain the small standard-parameterization LR and zero weight decay while
+changing expert capacity. Use the configured warmup/cosine schedule for the bounded training
+budget.
+"""
+
 # Tiny trainable MoE: 2 layers, four experts per layer, two selected per token.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

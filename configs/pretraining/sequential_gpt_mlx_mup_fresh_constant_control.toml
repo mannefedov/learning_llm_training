@@ -1,3 +1,12 @@
+description = """
+Intent: Continue the final width-256 model on fresh data at constant LR to measure improvement
+from extra training before comparing anneal branches.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, learned positions, muP parameterization.
+Hyperparameter choice: Keep the checkpoint's final LR, batch size and optimizer settings fixed;
+the constant schedule makes token-matched cooldown branches interpretable.
+"""
+
 # Constant-LR continuation from the final width-256 μP checkpoint, on fresh data.
 [data]
 train_skip_documents = 1538808

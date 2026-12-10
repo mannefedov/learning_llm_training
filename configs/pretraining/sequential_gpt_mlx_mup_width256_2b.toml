@@ -1,3 +1,12 @@
+description = """
+Intent: Train a width-256 model on the larger corpus using hyperparameters selected by the muP
+transfer experiments.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, learned positions, muP parameterization.
+Hyperparameter choice: Reuse the transferred base LR and zero weight decay, with warmup and
+cosine decay, to test the selected recipe beyond the proxy sweep.
+"""
+
 # Width-256 μP run on 2.048B targets. Start from fresh weights.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

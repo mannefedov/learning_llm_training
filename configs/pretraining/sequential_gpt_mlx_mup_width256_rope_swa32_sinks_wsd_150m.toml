@@ -1,3 +1,13 @@
+description = """
+Intent: Compare warmup-stable-decay with the cosine schedule for the RoPE sliding-window model
+with learned attention sinks.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink
+logits, muP parameterization.
+Hyperparameter choice: Keep the transferred muP LR, zero weight decay and effective batch
+unchanged; hold peak LR through the stable phase, then decay to 10% at the budget end.
+"""
+
 # WSD RoPE SWA32 with sinks: warmup250, stable to5860, decay to10% at7325.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

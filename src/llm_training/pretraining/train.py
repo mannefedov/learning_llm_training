@@ -94,7 +94,7 @@ def train(
             if not torch.isfinite(loss):
                 raise RuntimeError(f"Non-finite loss at step {step}")
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip)
+            gradient_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip)
             optimizer.step()
             train_loss = loss.item()
             if step == 1 or step % config.eval_every == 0 or step == config.steps:
@@ -103,4 +103,8 @@ def train(
                 if record_metrics is not None:
                     record_metrics(step, train_loss, val_loss, progress.metrics())
             progress.update(step, train_loss=train_loss)
+            every = getattr(record_metrics, "live_every", 0)
+            if every and (step == 1 or step % every == 0 or step == config.steps):
+                record_metrics.live(step, train_loss, progress.metrics(), config.learning_rate,
+                                    gradient_norm.item())
     return optimizer

@@ -44,7 +44,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 101000, \"lr_schedule\": \"staircase\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 101000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.115715+00:00"
+      "updated_at": "2026-12-04T19:56:21.000900+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "0b7fee1e3a06086c47f35f1d7a78c83e1c8c03cb864a3f8e7fb8375acd17b7a6",
@@ -89,7 +91,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 101000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 101000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.103827+00:00"
+      "updated_at": "2026-12-04T19:56:20.948689+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "0f242a1ffb9af60b31f01fd6e740f4cca08a312e094a337f4cb3edfd350de781",
@@ -134,7 +138,56 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0003, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": false, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.077211+00:00"
+      "updated_at": "2026-12-04T19:56:20.816466+00:00",
+      "description": "Intent: Check local trainability of a GPT-2-scale mixture-of-experts model combining latent\nattention, local windows and full-attention layers.\nArchitecture: 12 stored blocks, width 768, 12 heads, context 256; MLA with query rank 256 and KV\nrank 128, 4 FFN experts with top-2 routing, rope positions, local window 32 with configured\nfull-attention layers, tied embedding/readout.\nHyperparameter choice: Use a conservative 3e-4 peak LR and gradient accumulation to fit the\nlarger model locally; retain a stable training phase before the final cosine decay. Sorted\nexpert dispatch and fused attention reuse the measured kernel implementations.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_moe_mla_gpt2_dims_2b.toml"
+    },
+    {
+      "run_id": "0f2ebdbf0c5d4ce8a8ab6bf8642478ca",
+      "name": "gpt-mlx-dense-depth16-clip2-1k-01",
+      "status": "completed",
+      "backend": "mlx",
+      "parameter_count": 22620416,
+      "d_model": 128,
+      "n_layers": 16,
+      "n_heads": 2,
+      "context_length": 512,
+      "vocab_size": 151936,
+      "attention_architecture": "mha",
+      "attention_backend": "mlx_fused",
+      "loop_repeats": 1,
+      "num_experts": 0,
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "validation_id": "7a8aad9e9a180f8d6b36f010b39da12db0d1fcad4bf56bbeb33c314c0b89044c",
+      "validation_identity_kind": "token_bytes",
+      "total_tokens": 542720000,
+      "tokens_origin": "explicit",
+      "start_step": 25500,
+      "last_step": 26500,
+      "final_val_loss": 5.06025493144989,
+      "final_loss_tokens": 542720000,
+      "best_val_loss": 5.02130389213562,
+      "wall_tokens_per_second": 27308.461011589487,
+      "median_interval_tokens_per_second": 27351.643334716042,
+      "throughput_intervals": 2,
+      "tokens_per_update": 20480,
+      "elapsed_seconds": 749.9507200829976,
+      "started_at": "2026-12-09T18:04:47.475428+00:00",
+      "finished_at": "2026-12-09T18:17:18.436649+00:00",
+      "resumed_from": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-qwen-multilingual-2b-02/checkpoints/step-000025500/checkpoint.json",
+      "git_commit": "64b2469a44f5bb0be689aca76175baa7c0573122",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "device": "gpu",
+      "artifact_path": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-clip2-1k-01",
+      "artifacts_present": 1,
+      "checkpoint_present": 1,
+      "model_config_json": "{\"attention_architecture\": \"mha\", \"attention_backend\": \"mlx_fused\", \"attention_sinks\": false, \"attention_types\": null, \"context_length\": 512, \"d_model\": 128, \"expert_hidden_dim\": null, \"experts_per_token\": 2, \"loop_repeats\": 1, \"mla_kv_rank\": 16, \"mla_q_rank\": 32, \"mla_qk_head_dim\": 16, \"mla_rope_head_dim\": 8, \"mla_v_head_dim\": 16, \"moe_aux_loss_coef\": 0.01, \"mup_base_width\": null, \"n_heads\": 2, \"n_layers\": 16, \"num_experts\": 0, \"parametrization\": \"standard\", \"position_encoding\": \"rope\", \"sliding_window\": null, \"stable_softmax\": false, \"vocab_size\": 151936}",
+      "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 2.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 26500, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
+      "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
+      "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"monitoring_config\": {\"every\": 10}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
+      "updated_at": "2026-12-09T18:17:18.440869+00:00",
+      "description": "Intent: Matched 1,000-update test of a doubled gradient-clipping threshold\nfrom gpt-mlx-dense-depth16-qwen-multilingual-2b-02, checkpoint step 25,500\n(522.24M targets), to test whether clipping limits further multilingual learning.\nArchitecture: Reuse the 16-block, width-128 dense RoPE GPT with 2 full fused-MHA\nheads, context 512, 4x GELU FFNs, tied Qwen-tokenizer embeddings and 22.62M parameters.\nHyperparameters: Preserve Adam state, sequential corpus position, seed, 20,480-target\nbatch, LR 1e-3 and the original warmup/cosine schedule with decay at steps 80k-100k.\nStop at absolute step 26,500, adding 20.48M targets with no new warmup or anneal.\nChange only grad_clip from 1.0 to 2.0 against the matched grad_clip=1.0 control.\nKeep evaluation, statistics, generation and checkpoint cadence unchanged.",
+      "description_source": "metadata"
     },
     {
       "run_id": "12b2e06d2364e71e308a3ec810386e85882ae26189a16cb42c1fa5eb5812c881",
@@ -179,7 +232,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 62, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 16, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 100500, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100500, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 62, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 62, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 62, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 310, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.097798+00:00"
+      "updated_at": "2026-12-04T19:56:20.913481+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "138764c777fbe4a9cc125047ffde72c25cd017b008feafffe328e6cec8286573",
@@ -224,7 +279,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 15, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 64, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 100125, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100125, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 15, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 15, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 15, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 75, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.100564+00:00"
+      "updated_at": "2026-12-04T19:56:20.932157+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "17c74f9de65c0e2809c0734c7e6f8e2c0197e0edada114d2b005fbb0f30d50e6",
@@ -269,7 +326,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.128539+00:00"
+      "updated_at": "2026-12-04T19:56:21.051012+00:00",
+      "description": "Intent: Test learned attention sinks in the small-window RoPE model against the matching\nsliding-window baseline.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink\nlogits, muP parameterization.\nHyperparameter choice: Keep the muP-transferred LR, zero weight decay, token budget and batch\nunchanged so the comparison isolates the sink mechanism.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_rope_swa32_sinks_150m.toml"
     },
     {
       "run_id": "246424cb73b71bc4aa8203e8bb56d7f90ac97a847cb1eb6db867a3dc6e82a472",
@@ -314,7 +373,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.065304+00:00"
+      "updated_at": "2026-12-04T19:56:20.763017+00:00",
+      "description": "Intent: Explore latent attention in a small trainable model and compare capacity at a larger\nwidth.\nArchitecture: 2 stored blocks, width 128, 4 heads, context 256; MLA with query rank 64 and KV\nrank 32, dense 4x GELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe\nacross MLA sizes to compare capacity. Apply cosine decay within the fixed token budget.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mla_width128_2b.toml"
     },
     {
       "run_id": "24dc334534b20a327ffa0ccbd26f812e6b41f01b4ec40c76d4b16eb228126771",
@@ -359,7 +420,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.00078125, \"lr_decay_start_step\": null, \"lr_decay_steps\": null, \"lr_schedule\": \"constant\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 120000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.102310+00:00"
+      "updated_at": "2026-12-04T19:56:20.940703+00:00",
+      "description": "Intent: Continue the final width-256 model on fresh data at constant LR to measure improvement\nfrom extra training before comparing anneal branches.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, learned positions, muP parameterization.\nHyperparameter choice: Keep the checkpoint's final LR, batch size and optimizer settings fixed;\nthe constant schedule makes token-matched cooldown branches interpretable.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_fresh_constant_control.toml"
     },
     {
       "run_id": "2663a58dcb3e114def9273c7dbc13979287286ae262d384a301335de26a1a841",
@@ -404,7 +467,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": 25000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 25000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": false, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.073131+00:00"
+      "updated_at": "2026-12-04T19:56:20.791473+00:00",
+      "description": "Intent: Explore latent attention in a small trainable model. Enumerate its behavior before\nlarger runs.\nArchitecture: 2 stored blocks, width 64, 4 heads, context 256; MLA with query rank 32 and KV\nrank 16, dense 4x GELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe\nacross MLA sizes to compare capacity. Keep LR stable after warmup for continuation.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mla_width64_512m.toml"
     },
     {
       "run_id": "267595032fb039d7fb61fc5e91c71f2149460a30b31717f7274dd7cb88316c4f",
@@ -449,7 +514,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.126810+00:00"
+      "updated_at": "2026-12-04T19:56:21.042950+00:00",
+      "description": "Intent: Test a smaller local-attention window in the RoPE model while retaining a full-attention\nlayer for global communication.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, local window 32 with configured full-attention layers, muP\nparameterization.\nHyperparameter choice: Keep the established muP learning rate, zero weight decay and fixed token\nbudget to compare window sizes without retuning the optimizer.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_rope_swa32_150m.toml"
     },
     {
       "run_id": "3815e355c52873329f653b756b48186c697d3832488104c1c8d5b1b411a0f3c3",
@@ -494,7 +561,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.057876+00:00"
+      "updated_at": "2026-12-04T19:56:20.740920+00:00",
+      "description": "Intent: Test whether repeatedly applying a shared transformer stack can learn useful recurrent-\ndepth computation with a small stored parameter count.\nArchitecture: 2 stored blocks, width 64, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, stack repeated 3 times, rope positions, tied embedding/readout.\nHyperparameter choice: Use the recent small-model 0.001 LR and zero weight decay to isolate\nstack reuse. Hold LR stable after warmup for later continuation.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_looped_width64_150m.toml"
     },
     {
       "run_id": "41827f8cf858978a0ff6096c766c4c6c5f24750c47e0474a2a933fee442ecf7d",
@@ -539,7 +608,9 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": 5860, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.086288+00:00"
+      "updated_at": "2026-12-04T19:56:20.861556+00:00",
+      "description": "Intent: Test whether GPT-2 Small block dimensions can be trained locally while retaining the\nproject's smaller vocabulary and attention recipe.\nArchitecture: 12 stored blocks, width 768, 12 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink\nlogits, muP parameterization.\nHyperparameter choice: Transfer the base LR and zero weight decay from the earlier muP width\nexperiments; use accumulation to fit the larger blocks. Use the configured stable/decay schedule\nto evaluate this fixed token budget.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_gpt2_dims_150m.toml"
     },
     {
       "run_id": "4755ca0fbac352f09d46b2069cd38437c9c9a4b4b45411bae3ef519d043d9665",
@@ -584,7 +655,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 103000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 103000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.112115+00:00"
+      "updated_at": "2026-12-04T19:56:20.983258+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "51e01a2d09f44b8a904d40f2ed29e5f5",
@@ -629,7 +702,9 @@
       "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
-      "updated_at": "2026-12-04T19:08:55.055763+00:00"
+      "updated_at": "2026-12-04T19:56:20.719601+00:00",
+      "description": "Intent: Measure the speed and target-token agreement of a small dense multilingual draft against\nthe MLA draft using the same Qwen tokenizer and token budget.\nArchitecture: 2 stored blocks, width 128, 2 heads, context 512; multi-head attention, dense 4x\nGELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Use microbatch 8 with accumulation 5 to amortize the large vocabulary\nprojection while retaining the MLA run's effective batch and LR schedule; keep the inherited\n0.001 peak LR for this architecture comparison.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_dense_draft_qwen_multilingual_2b.toml"
     },
     {
       "run_id": "53f01ada60d87cd0817674ad4bb059f1d027ce9ec71c278b8a11089926e32c6e",
@@ -674,7 +749,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 120000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 120000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.110481+00:00"
+      "updated_at": "2026-12-04T19:56:20.975092+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "5aa88cb05351f26ae6aa87a88cfd032d8680b8bbc79d631d74ae84896732f141",
@@ -719,7 +796,56 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 115000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 115000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.107526+00:00"
+      "updated_at": "2026-12-04T19:56:20.966298+00:00",
+      "description": null,
+      "description_source": null
+    },
+    {
+      "run_id": "5ecc29e893ae42bfa3409d6c54fc7beb",
+      "name": "gpt-mlx-dense-depth16-qwen-multilingual-2b-01",
+      "status": "running",
+      "backend": "mlx",
+      "parameter_count": 22620416,
+      "d_model": 128,
+      "n_layers": 16,
+      "n_heads": 2,
+      "context_length": 512,
+      "vocab_size": 151936,
+      "attention_architecture": "mha",
+      "attention_backend": "mlx_fused",
+      "loop_repeats": 1,
+      "num_experts": 0,
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "validation_id": "7a8aad9e9a180f8d6b36f010b39da12db0d1fcad4bf56bbeb33c314c0b89044c",
+      "validation_identity_kind": "token_bytes",
+      "total_tokens": 153600000,
+      "tokens_origin": "explicit",
+      "start_step": 0,
+      "last_step": 7500,
+      "final_val_loss": 5.3200578689575195,
+      "final_loss_tokens": 153600000,
+      "best_val_loss": 5.3200578689575195,
+      "wall_tokens_per_second": 8381.072464627587,
+      "median_interval_tokens_per_second": 6837.506882556419,
+      "throughput_intervals": 15,
+      "tokens_per_update": 20480,
+      "elapsed_seconds": 18327.01013483305,
+      "started_at": "2026-12-04T19:53:28.254903+00:00",
+      "finished_at": null,
+      "resumed_from": null,
+      "git_commit": "64b2469a44f5bb0be689aca76175baa7c0573122",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "device": "gpu",
+      "artifact_path": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-qwen-multilingual-2b-01",
+      "artifacts_present": 1,
+      "checkpoint_present": 1,
+      "model_config_json": "{\"attention_architecture\": \"mha\", \"attention_backend\": \"mlx_fused\", \"attention_sinks\": false, \"attention_types\": null, \"context_length\": 512, \"d_model\": 128, \"expert_hidden_dim\": null, \"experts_per_token\": 2, \"loop_repeats\": 1, \"mla_kv_rank\": 16, \"mla_q_rank\": 32, \"mla_qk_head_dim\": 16, \"mla_rope_head_dim\": 8, \"mla_v_head_dim\": 16, \"moe_aux_loss_coef\": 0.01, \"mup_base_width\": null, \"n_heads\": 2, \"n_layers\": 16, \"num_experts\": 0, \"parametrization\": \"standard\", \"position_encoding\": \"rope\", \"sliding_window\": null, \"stable_softmax\": false, \"vocab_size\": 151936}",
+      "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
+      "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
+      "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
+      "updated_at": "2026-12-05T21:15:11.617581+00:00",
+      "description": "Intent: Test whether substantially greater transformer depth improves ordinary multilingual\nnext-token learning while retaining the Qwen tokenizer for future speculative decoding.\nArchitecture: 16 independent blocks, width 128, 2 heads, context 512; fused full MHA,\ndense 4x GELU FFNs, RoPE, standard parameterization with tied embedding/readout.\nHyperparameter choice: Change depth from the two-block dense multilingual baseline while\nkeeping width, tokenizer, corpus, 20,480-target effective batch, peak LR, warmup and final\ncosine decay fixed. The existing depth-scaled residual initialization handles the deeper\nstack. Train fresh weights on the same 2.048B targets; no teacher supervision is used.",
+      "description_source": "metadata"
     },
     {
       "run_id": "63306bd54711439c9e1205bcbd0e985d8ac197c15418b52c83d90442f4ff690c",
@@ -764,7 +890,9 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0078125, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": null, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.083435+00:00"
+      "updated_at": "2026-12-04T19:56:20.843678+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "63f434bcff7c6627c85bdc5a544a6e48197da1ccf3393d8ae578738ff5912cd6",
@@ -809,7 +937,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.069837+00:00"
+      "updated_at": "2026-12-04T19:56:20.773799+00:00",
+      "description": "Intent: Explore latent attention in a small trainable model and compare capacity at a larger\nwidth.\nArchitecture: 2 stored blocks, width 256, 4 heads, context 256; MLA with query rank 128 and KV\nrank 64, dense 4x GELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe\nacross MLA sizes to compare capacity. Apply cosine decay within the fixed token budget.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mla_width256_2b.toml"
     },
     {
       "run_id": "64202d7ed21bd27fac18d08077decac629dca0e9aee80db57c884d7935223733",
@@ -854,7 +984,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.071342+00:00"
+      "updated_at": "2026-12-04T19:56:20.782712+00:00",
+      "description": "Intent: Explore latent attention in a small trainable model. Enumerate its behavior before\nlarger runs.\nArchitecture: 2 stored blocks, width 64, 4 heads, context 256; MLA with query rank 32 and KV\nrank 16, dense 4x GELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe\nacross MLA sizes to compare capacity. Keep LR stable after warmup for continuation.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mla_width64_150m.toml"
     },
     {
       "run_id": "69e1c9856b57a169369d35a81094c5d935ab76e7cc1cfb4aa01a0458ad849ddb",
@@ -899,7 +1031,56 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.078744+00:00"
+      "updated_at": "2026-12-04T19:56:20.824895+00:00",
+      "description": null,
+      "description_source": null
+    },
+    {
+      "run_id": "6a75d07c87994d5fb2dcef874c627b33",
+      "name": "gpt-mlx-dense-depth16-clip1-1k-01",
+      "status": "completed",
+      "backend": "mlx",
+      "parameter_count": 22620416,
+      "d_model": 128,
+      "n_layers": 16,
+      "n_heads": 2,
+      "context_length": 512,
+      "vocab_size": 151936,
+      "attention_architecture": "mha",
+      "attention_backend": "mlx_fused",
+      "loop_repeats": 1,
+      "num_experts": 0,
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "validation_id": "7a8aad9e9a180f8d6b36f010b39da12db0d1fcad4bf56bbeb33c314c0b89044c",
+      "validation_identity_kind": "token_bytes",
+      "total_tokens": 542720000,
+      "tokens_origin": "explicit",
+      "start_step": 25500,
+      "last_step": 26500,
+      "final_val_loss": 5.0604575872421265,
+      "final_loss_tokens": 542720000,
+      "best_val_loss": 5.02130389213562,
+      "wall_tokens_per_second": 26461.601006678535,
+      "median_interval_tokens_per_second": 26512.171109964038,
+      "throughput_intervals": 2,
+      "tokens_per_update": 20480,
+      "elapsed_seconds": 773.9516590410058,
+      "started_at": "2026-12-09T17:51:51.106762+00:00",
+      "finished_at": "2026-12-09T18:04:46.418681+00:00",
+      "resumed_from": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-qwen-multilingual-2b-02/checkpoints/step-000025500/checkpoint.json",
+      "git_commit": "64b2469a44f5bb0be689aca76175baa7c0573122",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "device": "gpu",
+      "artifact_path": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-clip1-1k-01",
+      "artifacts_present": 1,
+      "checkpoint_present": 1,
+      "model_config_json": "{\"attention_architecture\": \"mha\", \"attention_backend\": \"mlx_fused\", \"attention_sinks\": false, \"attention_types\": null, \"context_length\": 512, \"d_model\": 128, \"expert_hidden_dim\": null, \"experts_per_token\": 2, \"loop_repeats\": 1, \"mla_kv_rank\": 16, \"mla_q_rank\": 32, \"mla_qk_head_dim\": 16, \"mla_rope_head_dim\": 8, \"mla_v_head_dim\": 16, \"moe_aux_loss_coef\": 0.01, \"mup_base_width\": null, \"n_heads\": 2, \"n_layers\": 16, \"num_experts\": 0, \"parametrization\": \"standard\", \"position_encoding\": \"rope\", \"sliding_window\": null, \"stable_softmax\": false, \"vocab_size\": 151936}",
+      "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 26500, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
+      "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
+      "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"monitoring_config\": {\"every\": 10}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
+      "updated_at": "2026-12-09T18:04:46.422735+00:00",
+      "description": "Intent: Matched 1,000-update control continuation at the existing clipping threshold\nfrom gpt-mlx-dense-depth16-qwen-multilingual-2b-02, checkpoint step 25,500\n(522.24M targets), to test whether clipping limits further multilingual learning.\nArchitecture: Reuse the 16-block, width-128 dense RoPE GPT with 2 full fused-MHA\nheads, context 512, 4x GELU FFNs, tied Qwen-tokenizer embeddings and 22.62M parameters.\nHyperparameters: Preserve Adam state, sequential corpus position, seed, 20,480-target\nbatch, LR 1e-3 and the original warmup/cosine schedule with decay at steps 80k-100k.\nStop at absolute step 26,500, adding 20.48M targets with no new warmup or anneal.\nKeep grad_clip=1.0 as the baseline for the otherwise identical grad_clip=2.0 branch.\nKeep evaluation, statistics, generation and checkpoint cadence unchanged.",
+      "description_source": "metadata"
     },
     {
       "run_id": "70443d9cee393b95086c08f9f33711712ae016ef74bf78471a6d7e56b073c8b5",
@@ -944,7 +1125,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 110000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 110000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.105570+00:00"
+      "updated_at": "2026-12-04T19:56:20.957463+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "766c9a4b985748a98b4909d9502ef4dc",
@@ -989,7 +1172,9 @@
       "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
-      "updated_at": "2026-12-04T19:27:48.861709+00:00"
+      "updated_at": "2026-12-04T19:56:20.731842+00:00",
+      "description": "Intent: Measure the speed and target-token agreement of a small dense multilingual draft against\nthe MLA draft using the same Qwen tokenizer and token budget.\nArchitecture: 2 stored blocks, width 128, 2 heads, context 512; multi-head attention, dense 4x\nGELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Use microbatch 8 with accumulation 5 to amortize the large vocabulary\nprojection while retaining the MLA run's effective batch and LR schedule; keep the inherited\n0.001 peak LR for this architecture comparison.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_dense_draft_qwen_multilingual_2b.toml"
     },
     {
       "run_id": "77fc129e3231a3311d9d4e0a28c932a45e03b3a730e7ddf05812ae0a7e532138",
@@ -1034,7 +1219,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 104000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 104000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.090917+00:00"
+      "updated_at": "2026-12-04T19:56:20.887642+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "7b4118c9d7fbd34e80f0242481b26997ffd75a7ec63ccf8fba035f352e363b6f",
@@ -1079,7 +1266,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 103000, \"lr_schedule\": \"staircase\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 103000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.117477+00:00"
+      "updated_at": "2026-12-04T19:56:21.009300+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "7f31fca81033ac708f419f89c734b80a493b6b5cdf0f98a70654099816d74090",
@@ -1124,7 +1313,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": 5860, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.130791+00:00"
+      "updated_at": "2026-12-04T19:56:21.060999+00:00",
+      "description": "Intent: Compare warmup-stable-decay with the cosine schedule for the RoPE sliding-window model\nwith learned attention sinks.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink\nlogits, muP parameterization.\nHyperparameter choice: Keep the transferred muP LR, zero weight decay and effective batch\nunchanged; hold peak LR through the stable phase, then decay to 10% at the budget end.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_rope_swa32_sinks_wsd_150m.toml"
     },
     {
       "run_id": "90a49d2f2fca635b79042aca01d4354a44a161d7c3b45e46513fdca9e00fb7d3",
@@ -1169,7 +1360,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.124968+00:00"
+      "updated_at": "2026-12-04T19:56:21.034951+00:00",
+      "description": "Intent: Test a smaller local-attention window in the RoPE model while retaining a full-attention\nlayer for global communication.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, local window 16 with configured full-attention layers, muP\nparameterization.\nHyperparameter choice: Keep the established muP learning rate, zero weight decay and fixed token\nbudget to compare window sizes without retuning the optimizer.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_rope_swa16_150m.toml"
     },
     {
       "run_id": "927a99fc2f95bda7ca584c6eca384c59e1f43ff66874c2deb01936aa96487dd5",
@@ -1214,7 +1407,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.092973+00:00"
+      "updated_at": "2026-12-04T19:56:20.895667+00:00",
+      "description": "Intent: Train a width-256 model on the larger corpus using hyperparameters selected by the muP\ntransfer experiments.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, learned positions, muP parameterization.\nHyperparameter choice: Reuse the transferred base LR and zero weight decay, with warmup and\ncosine decay, to test the selected recipe beyond the proxy sweep.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_2b.toml"
     },
     {
       "run_id": "963ff28ef9e0e5214a590fc047941bf26adb0fe57e526c3c697fc01fda3c1c5c",
@@ -1259,7 +1454,9 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0003, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.076000+00:00"
+      "updated_at": "2026-12-04T19:56:20.808074+00:00",
+      "description": "Intent: Check local trainability of a GPT-2-scale mixture-of-experts model combining latent\nattention, local windows and full-attention layers.\nArchitecture: 12 stored blocks, width 768, 12 heads, context 256; MLA with query rank 256 and KV\nrank 128, 4 FFN experts with top-2 routing, rope positions, local window 32 with configured\nfull-attention layers, tied embedding/readout.\nHyperparameter choice: Use a conservative 3e-4 peak LR and gradient accumulation to fit the\nlarger model locally; retain a stable training phase before the final cosine decay. Sorted\nexpert dispatch and fused attention reuse the measured kernel implementations.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_moe_mla_gpt2_dims_2b.toml"
     },
     {
       "run_id": "9b60c69db3d5f93161ad1d0a9de71534f02bee02f36207ee0e9fcdd2153dce09",
@@ -1304,7 +1501,9 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0003, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.074541+00:00"
+      "updated_at": "2026-12-04T19:56:20.799831+00:00",
+      "description": "Intent: Check local trainability of a GPT-2-scale mixture-of-experts model combining latent\nattention, local windows and full-attention layers.\nArchitecture: 12 stored blocks, width 768, 12 heads, context 256; MLA with query rank 256 and KV\nrank 128, 4 FFN experts with top-2 routing, rope positions, local window 32 with configured\nfull-attention layers, tied embedding/readout.\nHyperparameter choice: Use a conservative 3e-4 peak LR and gradient accumulation to fit the\nlarger model locally; retain a stable training phase before the final cosine decay. Sorted\nexpert dispatch and fused attention reuse the measured kernel implementations.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_moe_mla_gpt2_dims_2b.toml"
     },
     {
       "run_id": "a262ea09de4fef3ae472f9bb86ce68ed41759530875e92106df01b031552ea2a",
@@ -1349,7 +1548,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.087447+00:00"
+      "updated_at": "2026-12-04T19:56:20.869752+00:00",
+      "description": "Intent: Train a width-256 model on the larger corpus using hyperparameters selected by the muP\ntransfer experiments.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, learned positions, muP parameterization.\nHyperparameter choice: Reuse the transferred base LR and zero weight decay, with warmup and\ncosine decay, to test the selected recipe beyond the proxy sweep.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_2b.toml"
     },
     {
       "run_id": "acad3b96413720ba60cc7551b3996aced8695368df54b0b6496cfb7afae9652a",
@@ -1394,7 +1595,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 31, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 32, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 100250, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100250, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 31, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 31, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 31, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 155, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.099181+00:00"
+      "updated_at": "2026-12-04T19:56:20.923736+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "ad66664dfa0b15a3cb5bbcef1b4157284a57087ff1bb5aa93ee5a90bae3a6035",
@@ -1439,7 +1642,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 101000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 101000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.089223+00:00"
+      "updated_at": "2026-12-04T19:56:20.879028+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "b3cdbaab6db3e9d5c3beb2a8f0949f8ab447d32da1b72625cc5360f4fe6ffb54",
@@ -1484,7 +1689,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 105000, \"lr_schedule\": \"staircase\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 105000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.121420+00:00"
+      "updated_at": "2026-12-04T19:56:21.017958+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "b61054d311b0ce1ec3ab0eed65651a3e3f17bf152912ec3372aca850137a6a37",
@@ -1529,7 +1736,9 @@
       "training_config_json": "{\"batch_size\": 4, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.0078125, \"lr_decay\": false, \"lr_decay_start_step\": null, \"lr_decay_steps\": null, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 3e-05, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 14649, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.085150+00:00"
+      "updated_at": "2026-12-04T19:56:20.852997+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "b87ddb518db4f3bd0ec48d1681f1c527611b02a6f5f1029debdd64e31471582b",
@@ -1574,7 +1783,9 @@
       "training_config_json": "{\"batch_size\": 16, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 30, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\", \"\\u0427\\u0442\\u043e\\u0431\\u044b \\u043f\\u0440\\u0438\\u0433\\u043e\\u0442\\u043e\\u0432\\u0438\\u0442\\u044c \\u0441\\u0443\\u043f,\", \"\\u0423\\u0447\\u0451\\u043d\\u044b\\u0435 \\u043e\\u0431\\u043d\\u0430\\u0440\\u0443\\u0436\\u0438\\u043b\\u0438\", \"\\u2014 \\u0422\\u044b \\u043a\\u0443\\u0434\\u0430\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.3, 0.5, 0.8]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 500, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.080771+00:00"
+      "updated_at": "2026-12-04T19:56:20.833949+00:00",
+      "description": "Intent: Explore sparse expert routing and compare the capacity and training behavior of a small\nMoE with the earlier dense models.\nArchitecture: 2 stored blocks, width 64, 4 heads, context 256; multi-head attention, 4 FFN\nexperts with top-2 routing, rope positions, tied embedding/readout.\nHyperparameter choice: Retain the small standard-parameterization LR and zero weight decay while\nchanging expert capacity. Use the configured warmup/cosine schedule for the bounded training\nbudget.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_moe_width64_2b.toml"
     },
     {
       "run_id": "cbd8a1259f14d427ea913f0819d2447a82ca4ecee098ae67db93c598f906032b",
@@ -1619,7 +1830,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0007812500116415322, \"lr_decay_start_step\": 100001, \"lr_decay_steps\": 106000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 106000, \"warmup_steps\": 0, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_skip_documents\": 1538808, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.113942+00:00"
+      "updated_at": "2026-12-04T19:56:20.992768+00:00",
+      "description": null,
+      "description_source": null
     },
     {
       "run_id": "de9da29dd8c91d8092d5c532c854d8577edc0d0bc3948e3f391299fd82dfa95e",
@@ -1664,7 +1877,9 @@
       "training_config_json": "{\"batch_size\": 2, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 20, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
       "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
-      "updated_at": "2026-12-04T19:08:55.061991+00:00"
+      "updated_at": "2026-12-04T19:56:20.752715+00:00",
+      "description": "Intent: Pretrain a small multilingual draft using the Qwen target's token IDs so it can later be\nevaluated for speculative decoding.\nArchitecture: 2 stored blocks, width 128, 4 heads, context 512; MLA with query rank 64 and KV\nrank 32, dense 4x GELU FFNs, rope positions, tied embedding/readout.\nHyperparameter choice: Reuse the small MLA learning-rate recipe; microbatch 2 with accumulation\n20 limits the memory cost of the 152k-row output head while retaining 20,480 targets per update.\nHold LR stable before the final cosine decay to allow continuation.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mla_draft_qwen_multilingual_2b.toml"
     },
     {
       "run_id": "f7df90c16c95114133154c4319003b92a6753cec4b6034d7e3b3fc6e8142bcf5",
@@ -1709,7 +1924,56 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_start_step\": null, \"lr_decay_steps\": 7325, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 7325, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.123210+00:00"
+      "updated_at": "2026-12-04T19:56:21.026777+00:00",
+      "description": "Intent: Compare RoPE against learned positional embeddings in the width-256 model at a modest\nfixed token budget.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, rope positions, muP parameterization.\nHyperparameter choice: Reuse the transferred muP LR, zero weight decay and effective batch to\nisolate the positional-encoding change.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_rope_150m.toml"
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "name": "gpt-mlx-dense-depth16-qwen-multilingual-2b-02",
+      "status": "interrupted",
+      "backend": "mlx",
+      "parameter_count": 22620416,
+      "d_model": 128,
+      "n_layers": 16,
+      "n_heads": 2,
+      "context_length": 512,
+      "vocab_size": 151936,
+      "attention_architecture": "mha",
+      "attention_backend": "mlx_fused",
+      "loop_repeats": 1,
+      "num_experts": 0,
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "validation_id": "7a8aad9e9a180f8d6b36f010b39da12db0d1fcad4bf56bbeb33c314c0b89044c",
+      "validation_identity_kind": "token_bytes",
+      "total_tokens": 522240000,
+      "tokens_origin": "explicit",
+      "start_step": 0,
+      "last_step": 25500,
+      "final_val_loss": 5.02130389213562,
+      "final_loss_tokens": 522240000,
+      "best_val_loss": 5.02130389213562,
+      "wall_tokens_per_second": 28127.696121845864,
+      "median_interval_tokens_per_second": 28209.150567869114,
+      "throughput_intervals": 51,
+      "tokens_per_update": 20480,
+      "elapsed_seconds": 18566.753485167,
+      "started_at": "2026-12-09T12:28:08.513626+00:00",
+      "finished_at": "2026-12-09T17:40:23.116829+00:00",
+      "resumed_from": null,
+      "git_commit": "64b2469a44f5bb0be689aca76175baa7c0573122",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "device": "gpu",
+      "artifact_path": "/Users/mikhail.n/Desktop/learning/learning_llm_training/artifacts/pretraining/gpt-mlx-dense-depth16-qwen-multilingual-2b-02",
+      "artifacts_present": 1,
+      "checkpoint_present": 1,
+      "model_config_json": "{\"attention_architecture\": \"mha\", \"attention_backend\": \"mlx_fused\", \"attention_sinks\": false, \"attention_types\": null, \"context_length\": 512, \"d_model\": 128, \"expert_hidden_dim\": null, \"experts_per_token\": 2, \"loop_repeats\": 1, \"mla_kv_rank\": 16, \"mla_q_rank\": 32, \"mla_qk_head_dim\": 16, \"mla_rope_head_dim\": 8, \"mla_v_head_dim\": 16, \"moe_aux_loss_coef\": 0.01, \"mup_base_width\": null, \"n_heads\": 2, \"n_layers\": 16, \"num_experts\": 0, \"parametrization\": \"standard\", \"position_encoding\": \"rope\", \"sliding_window\": null, \"stable_softmax\": false, \"vocab_size\": 151936}",
+      "training_config_json": "{\"batch_size\": 8, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 4, \"eval_every\": 500, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 5, \"learning_rate\": 0.001, \"lr_decay\": true, \"lr_decay_start_step\": 80000, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.0001, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 1000, \"weight_decay\": 0.0}",
+      "data_config_json": "{\"parquet_batch_size\": 64, \"seed\": 42, \"shuffle_buffer_size\": 64, \"sources\": [{\"dataset_id\": \"HuggingFaceFW/fineweb-edu\", \"holdout_documents\": 10000, \"name\": \"en\", \"subset\": \"sample-10BT\", \"train_split\": \"train\", \"val_split\": \"train\", \"weight\": 0.4}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ru\", \"subset\": \"rus_Cyrl\", \"weight\": 0.2}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"zh\", \"subset\": \"cmn_Hani\", \"weight\": 0.15}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"es\", \"subset\": \"spa_Latn\", \"weight\": 0.1}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"fr\", \"subset\": \"fra_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"de\", \"subset\": \"deu_Latn\", \"weight\": 0.05}, {\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"name\": \"ar\", \"subset\": \"arb_Arab\", \"weight\": 0.05}], \"tokenize_batch_size\": 8, \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 20000, \"val_split\": \"test\", \"val_tokens\": 2048000}",
+      "environment_json": "{\"checkpoint_config\": {\"every\": 500, \"keep\": 2}, \"generation_config\": {\"enabled\": true, \"every\": 1000, \"max_new_tokens\": 40, \"prompts\": [\"The main reason is\", \"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u4eba\\u5de5\\u667a\\u80fd\\u53ef\\u4ee5\", \"La ciencia nos permite\", \"Pour apprendre\", \"Die wichtigste Frage\", \"\\u0627\\u0644\\u0630\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0627\\u0635\\u0637\\u0646\\u0627\\u0639\\u064a\"], \"seed\": 42, \"temperature\": null, \"temperatures\": [0.0, 0.5]}, \"git_dirty\": true, \"hardware\": {\"architecture\": \"applegpu_g17s\", \"device_name\": \"Apple M5 Pro\", \"max_buffer_length\": 30150672384, \"max_recommended_working_set_size\": 40200896512, \"memory_size\": 51539607552, \"resource_limit\": 499000}, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"monitoring_config\": {\"every\": 10}, \"statistics_config\": {\"activations\": true, \"every\": 500, \"gradient_noise_batches\": 0, \"gradient_noise_every\": 2500, \"logits\": true, \"probe_batches\": 1}}",
+      "updated_at": "2026-12-09T17:40:23.123096+00:00",
+      "description": "Intent: Test whether substantially greater transformer depth improves ordinary multilingual\nnext-token learning while retaining the Qwen tokenizer for future speculative decoding.\nArchitecture: 16 independent blocks, width 128, 2 heads, context 512; fused full MHA,\ndense 4x GELU FFNs, RoPE, standard parameterization with tied embedding/readout.\nHyperparameter choice: Change depth from the two-block dense multilingual baseline while\nkeeping width, tokenizer, corpus, 20,480-target effective batch, peak LR, warmup and final\ncosine decay fixed. The existing depth-scaled residual initialization handles the deeper\nstack. Train fresh weights on the same 2.048B targets; no teacher supervision is used.",
+      "description_source": "metadata"
     },
     {
       "run_id": "fe8aad62aa72ace25373191f4430c7e1bcc5968829d4f0e6c8b7d54644154fe8",
@@ -1754,7 +2018,9 @@
       "training_config_json": "{\"batch_size\": 10, \"compile_step\": true, \"device\": \"gpu\", \"eval_batches\": 10, \"eval_every\": 125, \"grad_clip\": 1.0, \"gradient_accumulation_steps\": 8, \"learning_rate\": 0.0078125, \"lr_decay_steps\": 100000, \"lr_schedule\": \"cosine\", \"min_learning_rate\": 0.00078125, \"sampling\": \"sequential\", \"seed\": 42, \"steps\": 100000, \"warmup_steps\": 250, \"weight_decay\": 0.0}",
       "data_config_json": "{\"dataset_id\": \"HuggingFaceFW/fineweb-2\", \"seed\": 42, \"shuffle_buffer_size\": 0, \"subset\": \"rus_Cyrl\", \"train_documents\": 20000000, \"train_split\": \"train\", \"val_documents\": 100, \"val_split\": \"test\"}",
       "environment_json": "{\"checkpoint_config\": {\"every\": 125, \"keep\": 1}, \"generation_config\": {\"enabled\": true, \"every\": 125, \"max_new_tokens\": 100, \"prompts\": [\"\\u0421\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f \\u0443\\u0442\\u0440\\u043e\\u043c \\u044f\", \"\\u0412 \\u041c\\u043e\\u0441\\u043a\\u0432\\u0435 \\u0441\\u0435\\u0433\\u043e\\u0434\\u043d\\u044f\"], \"seed\": 42, \"temperature\": 0.8}, \"git_dirty\": true, \"hardware\": null, \"library_versions\": {\"datasets\": \"5.2.0\", \"mlx\": \"0.32.5.dev20261116+fc344c9\", \"tokenizers\": \"0.22.2\"}, \"statistics_config\": {\"activations\": true, \"every\": 125, \"gradient_noise_batches\": 4, \"gradient_noise_every\": 625, \"logits\": true, \"probe_batches\": 2}}",
-      "updated_at": "2026-12-04T19:08:55.095896+00:00"
+      "updated_at": "2026-12-04T19:56:20.904842+00:00",
+      "description": "Intent: Train a width-256 model on the larger corpus using hyperparameters selected by the muP\ntransfer experiments.\nArchitecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x\nGELU FFNs, learned positions, muP parameterization.\nHyperparameter choice: Reuse the transferred base LR and zero weight decay, with warmup and\ncosine decay, to test the selected recipe beyond the proxy sweep.",
+      "description_source": "configs/pretraining/sequential_gpt_mlx_mup_width256_2b.toml"
     }
   ],
   "milestones": [
@@ -2173,6 +2439,15 @@
       "offset_tokens": 1440000
     },
     {
+      "run_id": "5ecc29e893ae42bfa3409d6c54fc7beb",
+      "target_tokens": 100000000,
+      "actual_tokens": 102400000,
+      "step": 5000,
+      "train_loss": 5.214446353912353,
+      "val_loss": 5.7217642068862915,
+      "offset_tokens": 2400000
+    },
+    {
       "run_id": "63306bd54711439c9e1205bcbd0e985d8ac197c15418b52c83d90442f4ff690c",
       "target_tokens": 100000000,
       "actual_tokens": 102400000,
@@ -2585,6 +2860,51 @@
       "train_loss": 4.163335889577866,
       "val_loss": 4.248519706726074,
       "offset_tokens": 2400000
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "target_tokens": 100000000,
+      "actual_tokens": 102400000,
+      "step": 5000,
+      "train_loss": 5.225102424621582,
+      "val_loss": 5.728368520736694,
+      "offset_tokens": 2400000
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "target_tokens": 200000000,
+      "actual_tokens": 204800000,
+      "step": 10000,
+      "train_loss": 4.573385572433471,
+      "val_loss": 5.279838562011719,
+      "offset_tokens": 4800000
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "target_tokens": 300000000,
+      "actual_tokens": 307200000,
+      "step": 15000,
+      "train_loss": 5.2329713821411135,
+      "val_loss": 5.107584476470947,
+      "offset_tokens": 7200000
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "target_tokens": 400000000,
+      "actual_tokens": 409600000,
+      "step": 20000,
+      "train_loss": 4.626910400390625,
+      "val_loss": 5.066794037818909,
+      "offset_tokens": 9600000
+    },
+    {
+      "run_id": "fc8cf08525ae4a029cea5b7632ec8fab",
+      "target_tokens": 500000000,
+      "actual_tokens": 501760000,
+      "step": 24500,
+      "train_loss": 4.996240425109863,
+      "val_loss": 5.03496527671814,
+      "offset_tokens": 1760000
     },
     {
       "run_id": "fe8aad62aa72ace25373191f4430c7e1bcc5968829d4f0e6c8b7d54644154fe8",

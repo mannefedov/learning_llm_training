@@ -41,8 +41,13 @@ WHERE r.name = 'gpt-mlx-mup-width256-2b-03'
 ORDER BY m.target_tokens"
 ```
 
-`runs` stores model dimensions and parameter count, training/data configuration JSON,
+`runs` stores the experiment `description`, model dimensions and parameter count, training/data configuration JSON,
 resume source, tokenizer and validation identity, final/best loss, and timing summaries.
+New training configs must describe intent, architecture and hyperparameter rationale.
+The description is shown by `list` and can be filtered with SQL `LIKE`. Existing
+databases migrate automatically. Historical descriptions come from recorded metadata,
+saved configs, or an exact settings match to a described repository config;
+`description_source` records that provenance. Unmatched historical intent stays null.
 `milestones` stores the first recorded evaluation at or after each 100M boundary;
 `actual_tokens` and `offset_tokens` show where it was measured. No losses are interpolated.
 A resumed invocation has milestones only for its observed token range; its parent run

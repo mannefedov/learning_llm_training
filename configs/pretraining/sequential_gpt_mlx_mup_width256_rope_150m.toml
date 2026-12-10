@@ -1,3 +1,12 @@
+description = """
+Intent: Compare RoPE against learned positional embeddings in the width-256 model at a modest
+fixed token budget.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, muP parameterization.
+Hyperparameter choice: Reuse the transferred muP LR, zero weight decay and effective batch to
+isolate the positional-encoding change.
+"""
+
 # Fresh RoPE run: 7,325 updates / 150.016M targets from the 2B cache.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

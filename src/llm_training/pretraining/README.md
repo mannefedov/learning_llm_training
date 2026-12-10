@@ -3,6 +3,8 @@
 Run from the repository root, with your environment activated.
 [Train a tokenizer](../tokenization/README.md) first and set `[tokenizer].path`
 in `configs/pretraining/tiny_gpt.toml` to its saved JSON.
+New configs also require a top-level `description` explaining intent, architecture
+and hyperparameter rationale; see the [shared example](../pretraining_mlx/README.md#train).
 
 ```sh
 python -m pip install -e '.[pretraining]'
@@ -11,6 +13,8 @@ python -m llm_training.pretraining --config configs/pretraining/tiny_gpt.toml
 
 Edit `[model]` and `[training]` in the config. A quick check uses `steps = 5`
 and `eval_batches = 1`. `device = "auto"` selects CUDA, then MPS, then CPU.
+The [local browser monitor](../monitoring/README.md) follows existing runs and the
+lightweight scalar stream automatically written by new runs.
 
 The printed run directory contains config/tokenizer copies, `metrics.csv`,
 `metadata.json`, and the final `checkpoint.pt`. Repeated runs get new numbered

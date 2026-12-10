@@ -1,3 +1,13 @@
+description = """
+Intent: Measure the speed and target-token agreement of a small dense multilingual draft against
+the MLA draft using the same Qwen tokenizer and token budget.
+Architecture: 2 stored blocks, width 128, 2 heads, context 512; multi-head attention, dense 4x
+GELU FFNs, rope positions, tied embedding/readout.
+Hyperparameter choice: Use microbatch 8 with accumulation 5 to amortize the large vocabulary
+projection while retaining the MLA run's effective batch and LR schedule; keep the inherited
+0.001 peak LR for this architecture comparison.
+"""
+
 # Dense GPT-style draft: fused MHA, GELU FFN, RoPE, tied Qwen vocabulary.
 [data]
 train_split = "train"

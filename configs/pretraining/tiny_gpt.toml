@@ -1,3 +1,12 @@
+description = """
+Intent: Provide a readable dense GPT baseline for the training, checkpointing and generation
+workflow.
+Architecture: 4 stored blocks, width 128, 4 heads, context 128; multi-head attention, dense 4x
+GELU FFNs, learned positions, tied embedding/readout.
+Hyperparameter choice: Use the original 3e-4 AdamW learning rate, 0.1 weight decay and gradient
+clipping as the teaching baseline; this config predates the later muP and scheduler experiments.
+"""
+
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"
 subset = "rus_Cyrl"

@@ -4,6 +4,21 @@ Run from the repository root on an Apple silicon Mac, with your environment acti
 
 ## Train
 
+Every new training config needs a top-level `description`, before the first table:
+
+```toml
+description = """
+Intent: Compare a dense draft with the MLA draft on the same multilingual corpus.
+Architecture: Small full-attention GPT with RoPE and tied embedding/readout weights.
+Hyperparameter choice: Reuse the MLA LR and effective batch for comparison;
+increase the microbatch to amortize the large vocabulary projection.
+"""
+```
+
+Explain the question, overall architecture and main hyperparameter rationale; update
+the text when changing the experiment. It is saved in run metadata/checkpoints and
+the [registry](../experiments/README.md). Legacy checkpoint resumes can omit it.
+
 [Train a tokenizer](../tokenization/README.md) first and set `[tokenizer].path`
 in `configs/pretraining/tiny_gpt_mlx.toml` to its saved JSON.
 
@@ -15,6 +30,10 @@ python -m llm_training.pretraining_mlx --config configs/pretraining/tiny_gpt_mlx
 Edit `[model]` for dimensions and `[training]` for steps, batch size, and learning
 rate. A quick check uses `steps = 5` and `eval_batches = 1`.
 `device = "auto"` selects Metal when available; `"gpu"` and `"cpu"` are explicit choices.
+
+For live loss, speed, gradient and diagnostic plots, start the separate
+[browser monitor](../monitoring/README.md). New runs log lightweight scalars every
+ten steps; optional `[monitoring].every` changes that cadence without adding evaluations.
 
 ## Sequential training with a disk cache
 
@@ -210,6 +229,11 @@ and optimizer settings other than LR/schedule settings must match. With
 `lr_schedule = "constant"`, set `[training].learning_rate` to use a lower rate; Adam
 moments and the update count are restored. Only checkpoints written with resume support
 can resume; earlier checkpoints still work for generation.
+
+For a clipping comparison, change `[training].grad_clip` in a copied config and
+add `--allow-grad-clip-change` to the resume command. This permits only the clipping
+threshold change; model, data, batch and other optimizer compatibility checks stay
+active. Resume both branches from the same checkpoint and use the same total steps.
 
 For loss plots, install `.[analysis]` and open
 [the comparison notebook](../../../notebooks/03_compare_run_losses.ipynb).

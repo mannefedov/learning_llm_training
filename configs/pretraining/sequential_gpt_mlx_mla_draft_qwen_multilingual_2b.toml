@@ -1,3 +1,13 @@
+description = """
+Intent: Pretrain a small multilingual draft using the Qwen target's token IDs so it can later be
+evaluated for speculative decoding.
+Architecture: 2 stored blocks, width 128, 4 heads, context 512; MLA with query rank 64 and KV
+rank 32, dense 4x GELU FFNs, rope positions, tied embedding/readout.
+Hyperparameter choice: Reuse the small MLA learning-rate recipe; microbatch 2 with accumulation
+20 limits the memory cost of the 152k-row output head while retaining 20,480 targets per update.
+Hold LR stable before the final cosine decay to allow continuation.
+"""
+
 # Small MLA draft from scratch, with Qwen3's token IDs and padded output vocabulary.
 [data]
 train_split = "train"

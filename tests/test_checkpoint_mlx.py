@@ -25,6 +25,50 @@ from llm_training.tokenization.bpe import train_byte_level_bpe
 class CheckpointTests(unittest.TestCase):
     @patch("llm_training.tokenization.data.iter_dataset_texts",
            side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
+    def test_clipping_change_requires_explicit_resume_override(self, texts):
+        with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
+            root = Path(temporary)
+            config = self.make_config(root, steps=2)
+            source = train_from_config(config)
+            changed = config.read_text().replace('steps=2', 'steps=4').replace(
+                '[training]\n', '[training]\ngrad_clip=2.0\n')
+            config.write_text(changed)
+            with self.assertRaisesRegex(ValueError, 'requires --resume'):
+                train_from_config(config, allow_grad_clip_change=True)
+            with self.assertRaisesRegex(ValueError, 'grad_clip'):
+                train_from_config(config, resume=source)
+            branch = train_from_config(config, resume=source, allow_grad_clip_change=True)
+            saved = json.loads(branch.read_text())
+            metadata = json.loads((branch.parent / 'metadata.json').read_text())
+            self.assertEqual(saved['step'], 4)
+            self.assertEqual(saved['training_config']['grad_clip'], 2.0)
+            self.assertEqual(metadata['start_step'], 2)
+            self.assertEqual(metadata['resumed_from'], str(source.resolve()))
+            self.assertEqual(json.loads(source.read_text())['training_config']['grad_clip'], 1.0)
+            config.write_text(changed.replace('[training]\n', '[training]\nseed=7\n'))
+            with self.assertRaisesRegex(ValueError, 'seed'):
+                train_from_config(config, resume=source, allow_grad_clip_change=True)
+            config.write_text(changed.replace('steps=4', 'steps=6'))
+            followup = train_from_config(config, resume=branch)
+            self.assertEqual(json.loads(followup.read_text())['step'], 6)
+
+    @patch("llm_training.tokenization.data.iter_dataset_texts",
+           side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
+    def test_legacy_config_without_description_can_resume(self, texts):
+        with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
+            root = Path(temporary)
+            config = self.make_config(root, steps=2)
+            source = train_from_config(config)
+            legacy = "\n".join(line for line in config.read_text().splitlines()
+                               if not line.startswith("description=")) + "\n"
+            config.write_text(legacy.replace("steps=2", "steps=4"))
+            with self.assertRaisesRegex(ValueError, "description"):
+                train_from_config(config)
+            resumed = train_from_config(config, resume=source.parent)
+            self.assertEqual(json.loads(resumed.read_text())["step"], 4)
+
+    @patch("llm_training.tokenization.data.iter_dataset_texts",
+           side_effect=lambda **kwargs: (s for s in ["hello world " * 50]))
     def test_looped_training_resumes_identically_and_records_depth(self, texts):
         with TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()):
             root = Path(temporary)
@@ -128,6 +172,7 @@ class CheckpointTests(unittest.TestCase):
         prepare_cache(root / "cache", source, root / "tokenizer.json", "<|endoftext|>", 41)
         config = root / "train.toml"
         config.write_text(
+            'description="Tiny dense GPT regression fixture; small batches and steps keep training and checkpoint checks bounded."\n'
             '[data]\ndataset_id="local"\nsubset="local"\ntrain_split="train"\nval_split="test"\n'
             'train_documents=1\nval_documents=1\nshuffle_buffer_size=0\n'
             f'[tokenizer]\npath="{root}/tokenizer.json"\neos_token="<|endoftext|>"\n'

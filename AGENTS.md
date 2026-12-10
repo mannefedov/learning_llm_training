@@ -69,6 +69,13 @@ related topics. The goal is understanding and interview preparation.
 - Record source URLs, the ideas used, implementation differences, and open
   questions. Distinguish reported results from locally observed results.
 - Defer experiment-tracking infrastructure until an actual experiment needs it.
+- Every new or materially changed training TOML config must include a nonempty
+  top-level `description`. Explain the experiment's intent/question, the overall
+  architecture, and why the main hyperparameters were chosen (including the
+  baseline or prior experiment being reused). State the rationale, not just a list
+  of settings or a filename. Update the description when the experiment changes.
+  Preserve it in run metadata/checkpoints and the central experiment registry.
+  Legacy checkpoint resumes may lack a description; do not invent historical intent.
 
 ## Preserve hands-on learning
 

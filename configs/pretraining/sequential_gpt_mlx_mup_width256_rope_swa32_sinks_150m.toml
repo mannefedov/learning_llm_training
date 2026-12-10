@@ -1,3 +1,13 @@
+description = """
+Intent: Test learned attention sinks in the small-window RoPE model against the matching
+sliding-window baseline.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink
+logits, muP parameterization.
+Hyperparameter choice: Keep the muP-transferred LR, zero weight decay, token budget and batch
+unchanged so the comparison isolates the sink mechanism.
+"""
+
 # RoPE with three local layers (window 32) and a final full-attention layer.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

@@ -1,3 +1,14 @@
+description = """
+Intent: Test whether GPT-2 Small block dimensions can be trained locally while retaining the
+project's smaller vocabulary and attention recipe.
+Architecture: 12 stored blocks, width 768, 12 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, local window 32 with configured full-attention layers, learned sink
+logits, muP parameterization.
+Hyperparameter choice: Transfer the base LR and zero weight decay from the earlier muP width
+experiments; use accumulation to fit the larger blocks. Disable final decay so a peak-LR
+checkpoint remains available for more tokens.
+"""
+
 # GPT-2 Small block dimensions: warmup then stable LR for extendable training.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

@@ -1,3 +1,12 @@
+description = """
+Intent: Explore latent attention in a small trainable model and compare capacity at a larger
+width.
+Architecture: 2 stored blocks, width 256, 4 heads, context 256; MLA with query rank 128 and KV
+rank 64, dense 4x GELU FFNs, rope positions, tied embedding/readout.
+Hyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe
+across MLA sizes to compare capacity. Apply cosine decay within the fixed token budget.
+"""
+
 # Width-256 MLA, two layers, full 2.048B-token cache with end decay.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

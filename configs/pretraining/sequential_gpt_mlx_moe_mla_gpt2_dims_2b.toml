@@ -1,3 +1,14 @@
+description = """
+Intent: Check local trainability of a GPT-2-scale mixture-of-experts model combining latent
+attention, local windows and full-attention layers.
+Architecture: 12 stored blocks, width 768, 12 heads, context 256; MLA with query rank 256 and KV
+rank 128, 4 FFN experts with top-2 routing, rope positions, local window 32 with configured
+full-attention layers, tied embedding/readout.
+Hyperparameter choice: Use a conservative 3e-4 peak LR and gradient accumulation to fit the
+larger model locally; retain a stable training phase before the final cosine decay. Sorted
+expert dispatch and fused attention reuse the measured kernel implementations.
+"""
+
 # GPT-2-scale MoE + MLA, mixed SWA32/full attention, fused MLX training.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

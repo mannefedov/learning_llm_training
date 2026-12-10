@@ -48,7 +48,8 @@ def _tuples(value):
 
 
 def restore_checkpoint(path, model, optimizer, config, train_config, tokenizer_path, cache,
-                       *, keep_saved_lr=False, new_cache=False, allow_accumulation_change=False):
+                       *, keep_saved_lr=False, new_cache=False, allow_accumulation_change=False,
+                       allow_grad_clip_change=False):
     """Restore only compatible runs; steps is the new total, not additional steps."""
     path, saved = read_checkpoint(Path(path))
     if saved.get("format_version") != 2:
@@ -60,6 +61,8 @@ def restore_checkpoint(path, model, optimizer, config, train_config, tokenizer_p
             and not allow_accumulation_change):
         raise ValueError("Resume training setting differs: gradient_accumulation_steps")
     for key in ("batch_size", "weight_decay", "grad_clip", "seed", "sampling"):
+        if key == "grad_clip" and allow_grad_clip_change:
+            continue
         if old_training[key] != getattr(train_config, key):
             raise ValueError(f"Resume training setting differs: {key}")
     if new_cache:

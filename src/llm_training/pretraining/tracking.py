@@ -42,7 +42,8 @@ def environment_metadata(tokenizer_path: Path) -> dict:
 def log_run(output_dir: Path, metadata: dict):
     """Yield a loss-recording callback; flush each row and record run status.
 
-    Losses have the same meaning and cadence as the existing console output.
+    Evaluation losses retain their cadence; live.jsonl adds inexpensive scalars
+    between evaluations for the independent browser monitor.
     At step zero there is no training loss, represented by an empty CSV field.
     """
     metadata = dict(metadata)
@@ -81,7 +82,8 @@ def log_run(output_dir: Path, metadata: dict):
 
     save_metadata()
     try:
-        with (output_dir / "metrics.csv").open("x", newline="", encoding="utf-8") as file:
+        from llm_training.monitoring.live import LiveLog
+        with (output_dir / "metrics.csv").open("x", newline="", encoding="utf-8") as file, LiveLog(output_dir, metadata) as live:
             writer = csv.DictWriter(file, fieldnames=["step", "train_loss", "val_loss",
                                                       "elapsed_seconds", "tokens_processed", "tokens_per_second",
                                                       "learning_rate"])
@@ -94,6 +96,8 @@ def log_run(output_dir: Path, metadata: dict):
                 file.flush()
                 update_registry()
 
+            record.live = live.record
+            record.live_every = live.every
             yield record
     except BaseException as error:
         metadata["status"] = "interrupted" if isinstance(error, KeyboardInterrupt) else "failed"

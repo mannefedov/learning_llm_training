@@ -27,8 +27,13 @@ def train_from_config(config_path: Path) -> Path:
 
     config_text = config_path.read_text(encoding="utf-8")
     config = tomllib.loads(config_text)
-    if set(config) != {"data", "tokenizer", "model", "training", "output"}:
-        raise ValueError("Config must contain data, tokenizer, model, training, and output tables")
+    required = {"data", "tokenizer", "model", "training", "output"}
+    if not required <= set(config) or set(config) - required - {"description", "monitoring"}:
+        raise ValueError("Config must contain data, tokenizer, model, training, and output tables plus description")
+    from llm_training.experiments.config import training_description
+    description = training_description(config)
+    from llm_training.monitoring.live import settings as monitoring_settings
+    monitoring_config = monitoring_settings(config)
     output_dir = Path(config["output"]["directory"])
     tokenizer = Tokenizer.from_file(config["tokenizer"]["path"])
     model_config = GPTConfig(vocab_size=tokenizer.get_vocab_size(), **config["model"])
@@ -52,6 +57,8 @@ def train_from_config(config_path: Path) -> Path:
     metadata = {
         **environment_metadata(tokenizer_path),
         "run_name": output_dir.name,
+        "description": description,
+        "monitoring_config": monitoring_config,
         "model_config": asdict(model_config),
         "training_config": asdict(train_config),
         "data_config": config["data"],

@@ -1,3 +1,12 @@
+description = """
+Intent: Explore latent attention in a small trainable model. Enumerate its behavior before
+larger runs.
+Architecture: 2 stored blocks, width 64, 4 heads, context 256; MLA with query rank 32 and KV
+rank 16, dense 4x GELU FFNs, rope positions, tied embedding/readout.
+Hyperparameter choice: Hold the 0.001 peak LR, zero weight decay and effective batch recipe
+across MLA sizes to compare capacity. Keep LR stable after warmup for continuation.
+"""
+
 # Tiny MLA: joint KV compression, decoupled RoPE and dense feed-forward layers.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

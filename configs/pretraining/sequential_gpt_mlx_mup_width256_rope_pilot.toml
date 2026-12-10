@@ -1,3 +1,12 @@
+description = """
+Intent: Compare RoPE against learned positional embeddings in the width-256 model using a
+shorter pilot budget before the full architecture run.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, muP parameterization.
+Hyperparameter choice: Reuse the transferred muP LR, zero weight decay and effective batch to
+isolate the positional-encoding change.
+"""
+
 # RoPE pilot on the first 40.96M training targets from the 2B cache.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

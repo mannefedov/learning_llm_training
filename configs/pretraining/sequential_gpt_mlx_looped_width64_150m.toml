@@ -1,3 +1,12 @@
+description = """
+Intent: Test whether repeatedly applying a shared transformer stack can learn useful recurrent-
+depth computation with a small stored parameter count.
+Architecture: 2 stored blocks, width 64, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, stack repeated 3 times, rope positions, tied embedding/readout.
+Hyperparameter choice: Use the recent small-model 0.001 LR and zero weight decay to isolate
+stack reuse. Hold LR stable after warmup for later continuation.
+"""
+
 # Fixed-loop transformer: two stored blocks repeated three times (six visits).
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

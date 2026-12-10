@@ -63,6 +63,7 @@ while training continues.
 | Models | [GPT implementations](src/llm_training/models/README.md) |
 | Open-model inference | [Speculative decoding and dialog notebook](src/llm_training/inference/README.md) |
 | Experiment summaries | [Query sizes, throughput, and token-budget losses](src/llm_training/experiments/README.md) |
+| Live monitoring | [Watch training plots in a local browser](src/llm_training/monitoring/README.md) |
 | Notebooks | [Tokenization, generation, and loss plots](notebooks/README.md) |
 | Post-training | [Current status](src/llm_training/post_training/README.md) |
 

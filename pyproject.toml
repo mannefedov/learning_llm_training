@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+monitoring = ["plotly>=6,<7"]
 inference-mlx = [
     "mlx-lm==0.32.2",
     "matplotlib>=3.8",
@@ -41,3 +42,6 @@ tokenization = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"llm_training.monitoring" = ["static/*"]

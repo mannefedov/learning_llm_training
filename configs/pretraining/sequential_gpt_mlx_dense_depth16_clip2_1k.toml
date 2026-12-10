@@ -1,0 +1,135 @@
+description = """
+Intent: Matched 1,000-update test of a doubled gradient-clipping threshold
+from gpt-mlx-dense-depth16-qwen-multilingual-2b-02, checkpoint step 25,500
+(522.24M targets), to test whether clipping limits further multilingual learning.
+Architecture: Reuse the 16-block, width-128 dense RoPE GPT with 2 full fused-MHA
+heads, context 512, 4x GELU FFNs, tied Qwen-tokenizer embeddings and 22.62M parameters.
+Hyperparameters: Preserve Adam state, sequential corpus position, seed, 20,480-target
+batch, LR 1e-3 and the original warmup/cosine schedule with decay at steps 80k-100k.
+Stop at absolute step 26,500, adding 20.48M targets with no new warmup or anneal.
+Change only grad_clip from 1.0 to 2.0 against the matched grad_clip=1.0 control.
+Keep evaluation, statistics, generation and checkpoint cadence unchanged.
+"""
+
+# Fork step 25,500; run exactly 1,000 more updates on the same corpus.
+[data]
+train_split = "train"
+val_split = "test"
+train_documents = 20000000  # Per-source upper limit; exact token quotas stop earlier.
+val_documents = 20000
+val_tokens = 2048000
+seed = 42
+shuffle_buffer_size = 64
+tokenize_batch_size = 8
+parquet_batch_size = 64
+
+# Weights specify TOKEN proportions, including document EOS tokens.
+[[data.sources]]
+name = "en"
+dataset_id = "HuggingFaceFW/fineweb-edu"
+subset = "sample-10BT"
+weight = 0.40
+train_split = "train"
+val_split = "train"
+holdout_documents = 10000  # Reserved before training; never used as training documents.
+
+[[data.sources]]
+name = "ru"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "rus_Cyrl"
+weight = 0.20
+
+[[data.sources]]
+name = "zh"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "cmn_Hani"
+weight = 0.15
+
+[[data.sources]]
+name = "es"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "spa_Latn"
+weight = 0.10
+
+[[data.sources]]
+name = "fr"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "fra_Latn"
+weight = 0.05
+
+[[data.sources]]
+name = "de"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "deu_Latn"
+weight = 0.05
+
+[[data.sources]]
+name = "ar"
+dataset_id = "HuggingFaceFW/fineweb-2"
+subset = "arb_Arab"
+weight = 0.05
+
+[tokenizer]
+repo_id = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+path = "artifacts/tokenization/qwen3-target/tokenizer.json"
+eos_token = "<|endoftext|>"
+# Target has 151,669 named tokenizer entries and 151,936 output rows.
+model_vocab_size = 151936
+
+[model]
+attention_architecture = "mha"
+position_encoding = "rope"
+parametrization = "standard"
+attention_backend = "mlx_fused"
+stable_softmax = false
+context_length = 512
+n_layers = 16
+n_heads = 2  # 64 channels/head for the existing fused attention kernels.
+d_model = 128
+
+[training]
+compile_step = true
+lr_schedule = "cosine"
+lr_decay = true
+lr_decay_start_step = 80000
+warmup_steps = 1000
+min_learning_rate = 0.0001
+lr_decay_steps = 100000
+sampling = "sequential"
+steps = 26500
+batch_size = 8  # Larger matrix rows amortize the large output projection.
+gradient_accumulation_steps = 5  # 20,480 targets/update; this branch adds 20.48M targets.
+learning_rate = 0.001
+weight_decay = 0.0
+grad_clip = 2.0
+eval_every = 500
+eval_batches = 4
+seed = 42
+device = "gpu"
+
+[statistics]
+every = 500
+probe_batches = 1
+activations = true
+logits = true
+gradient_noise_batches = 0
+gradient_noise_every = 2500
+
+[checkpoint]
+every = 500
+keep = 2
+
+[generation]
+enabled = true
+every = 1000
+prompts = ["The main reason is", "Сегодня утром я", "人工智能可以", "La ciencia nos permite", "Pour apprendre", "Die wichtigste Frage", "الذكاء الاصطناعي"]
+max_new_tokens = 40
+temperatures = [0.0, 0.5]
+seed = 42
+
+[cache]
+directory = "artifacts/data/fineweb-multilingual-qwen3-2b-tokens"
+train_tokens = 2048000001
+
+[output]
+directory = "artifacts/pretraining/gpt-mlx-dense-depth16-clip2-1k-01"

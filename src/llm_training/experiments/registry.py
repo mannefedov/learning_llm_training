@@ -14,8 +14,39 @@ import sqlite3
 import struct
 from statistics import median
 
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
+
 DEFAULT_DB = Path(__file__).resolve().parents[3] / "experiments/registry.sqlite3"
 MILESTONE_TOKENS = 100_000_000
+
+
+def config_identity(config):
+    return digest({k: v for k, v in config.items() if k not in ("description", "output")})
+
+
+def find_description(directory, metadata, checkpoint):
+    if metadata.get("description"):
+        return metadata["description"], "metadata"
+    config = checkpoint.get("config", {})
+    path = directory / "config.toml"
+    if path.is_file():
+        config = tomllib.loads(path.read_text())
+    if config.get("description"):
+        return config["description"].strip(), "saved_config"
+    if config:
+        # Backfill only when all saved settings match a described repository
+        # config. Record provenance; never infer intent from a similar filename.
+        matches = []
+        for candidate in (DEFAULT_DB.parent.parent / "configs/pretraining").glob("*.toml"):
+            described = tomllib.loads(candidate.read_text())
+            if described.get("description") and config_identity(described) == config_identity(config):
+                matches.append((described["description"].strip(), str(candidate.relative_to(DEFAULT_DB.parent.parent))))
+        if len(matches) == 1:
+            return matches[0]
+    return None, None
 
 
 def digest(value):
@@ -96,6 +127,7 @@ def summary(directory, metadata=None):
     if not metadata.get("model_config"):
         raise ValueError(f"No model configuration in {directory}")
     model, training = metadata.get("model_config", {}), metadata.get("training_config", {})
+    description, description_source = find_description(directory, metadata, checkpoint)
     tpu = tokens_per_update(metadata)
     base, origin_kind = token_origin(metadata, checkpoint)
     start = metadata.get("start_step", 0)
@@ -148,6 +180,7 @@ def summary(directory, metadata=None):
     elapsed, local = last.get("elapsed"), last.get("local_tokens")
     result = {
         "run_id": run_id, "name": name, "status": metadata.get("status", "unknown"),
+        "description": description, "description_source": description_source,
         "backend": metadata.get("backend", "torch" if "torch" in metadata.get("library_versions", {}) else "unknown"),
         "parameter_count": (metadata.get("parameter_count") or
                             stored_parameter_count(directory / checkpoint.get("model", "missing"))),
@@ -177,7 +210,7 @@ def summary(directory, metadata=None):
         "training_config_json": json.dumps(training, sort_keys=True),
         "data_config_json": json.dumps(metadata.get("data_config", {}), sort_keys=True),
         "environment_json": json.dumps({k: metadata.get(k) for k in (
-            "library_versions", "hardware", "generation_config", "statistics_config", "checkpoint_config", "git_dirty")}, sort_keys=True),
+            "library_versions", "hardware", "generation_config", "statistics_config", "checkpoint_config", "monitoring_config", "git_dirty")}, sort_keys=True),
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
     milestones = []
@@ -219,6 +252,12 @@ class Registry:
             output_tokens INTEGER, draft_tokens INTEGER, acceptance REAL,
             decode_speedup REAL, matches_target INTEGER, target_tok_s REAL,
             draft_tok_s REAL, repeats INTEGER, metadata_json TEXT)""")
+        if self.connection.execute("SELECT 1 FROM sqlite_master WHERE name='runs'").fetchone():
+            columns = {row[1] for row in self.connection.execute("PRAGMA table_info(runs)")}
+            for name in ("description", "description_source"):
+                if name not in columns:
+                    self.connection.execute(f"ALTER TABLE runs ADD COLUMN {name} TEXT")
+            self.connection.commit()
         if not existed and self.path.with_suffix(".json").exists():
             self.restore(self.path.with_suffix(".json"))
 
@@ -231,12 +270,18 @@ class Registry:
         return row["run_id"]
 
     def upsert(self, row, milestones):
+        row = dict(row)
+        row.setdefault("description", None)
+        row.setdefault("description_source", None)
         if not row or any(not key.isidentifier() for key in row):
             raise ValueError("Invalid run summary fields")
         columns = ", ".join(f"{key} {'INTEGER' if key in INTEGER_FIELDS else 'REAL' if key in REAL_FIELDS else 'TEXT'}"
                             + (" PRIMARY KEY" if key == "run_id" else "") for key in row)
         self.connection.execute(f"CREATE TABLE IF NOT EXISTS runs ({columns})")
         previous = self.connection.execute("SELECT * FROM runs WHERE run_id=?", (row["run_id"],)).fetchone()
+        if previous and not row["description"]:
+            row["description"] = previous["description"]
+            row["description_source"] = previous["description_source"]
         if (previous and previous["validation_identity_kind"] == "token_bytes"
                 and row["validation_identity_kind"] == "config"
                 and previous["data_config_json"] == row["data_config_json"]

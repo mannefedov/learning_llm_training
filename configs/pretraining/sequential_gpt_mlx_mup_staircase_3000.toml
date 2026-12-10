@@ -1,3 +1,13 @@
+description = """
+Intent: Compare staircase cooldown against cosine annealing from the same pretrained checkpoint
+and fresh-data prefix.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, learned positions, muP parameterization.
+Hyperparameter choice: Start from the source run's final LR, preserve batch size and zero weight
+decay, and vary cooldown duration to test whether faster LR drops explain the short-anneal
+improvement.
+"""
+
 # 3000-update staircase anneal from step 100,000 on the fresh-data prefix.
 [data]
 train_skip_documents = 1538808

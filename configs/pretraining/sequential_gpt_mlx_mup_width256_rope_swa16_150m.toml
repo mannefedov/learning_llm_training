@@ -1,3 +1,13 @@
+description = """
+Intent: Test a smaller local-attention window in the RoPE model while retaining a full-attention
+layer for global communication.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, rope positions, local window 16 with configured full-attention layers, muP
+parameterization.
+Hyperparameter choice: Keep the established muP learning rate, zero weight decay and fixed token
+budget to compare window sizes without retuning the optimizer.
+"""
+
 # RoPE with three local layers (window 16) and a final full-attention layer.
 [data]
 dataset_id = "HuggingFaceFW/fineweb-2"

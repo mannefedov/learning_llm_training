@@ -1,3 +1,13 @@
+description = """
+Intent: Compare a 8x larger effective batch during the short fresh-data anneal, keeping the
+consumed token budget equal to the original 1k-update branch.
+Architecture: 4 stored blocks, width 256, 4 heads, context 256; multi-head attention, dense 4x
+GELU FFNs, learned positions, muP parameterization.
+Hyperparameter choice: Keep the source checkpoint's final LR and optimizer settings; the
+comparison script supplies --resume and an anneal length adjusted for the larger batch. The
+config's constant schedule supports the continuation baseline.
+"""
+
 # 8x batch anneal, 125 updates / 20.48M targets from the fresh cache.
 [data]
 train_skip_documents = 1538808

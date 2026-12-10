@@ -167,6 +167,7 @@ class PretrainingTests(unittest.TestCase):
             tokenizer.save(str(root / "tokenizer.json"))
             config = root / "train.toml"
             config.write_text(
+                'description="Tiny dense GPT regression fixture; small batches and steps keep training and checkpoint checks bounded."\n'
                 '[data]\ndataset_id="local"\nsubset="local"\n'
                 'train_split="train"\nval_split="test"\ntrain_documents=1\nval_documents=1\n'
                 f'[tokenizer]\npath="{root.as_posix()}/tokenizer.json"\neos_token="<|endoftext|>"\n'
@@ -196,6 +197,11 @@ class PretrainingTests(unittest.TestCase):
             self.assertTrue((root / "run" / "tokenizer.json").is_file())
             self.assertEqual((root / "run" / "config.toml").read_text(), config.read_text())
             metadata = json.loads((root / "run" / "metadata.json").read_text())
+            self.assertEqual(metadata["description"], checkpoint["config"]["description"])
+            live_rows = [json.loads(line) for line in (root / "run" / "live.jsonl").read_text().splitlines()]
+            self.assertEqual([row["step"] for row in live_rows], [1, 2])
+            self.assertEqual(live_rows[-1]["tokens_processed_total"], 32)
+            self.assertGreater(live_rows[-1]["gradient_norm"], 0)
             self.assertEqual(metadata["status"], "completed")
             self.assertEqual(metadata["device"], "cpu")
             self.assertEqual(metadata["parameter_count"], sum(p.size for _, p in tree_flatten(model.parameters())))
@@ -262,6 +268,7 @@ class PretrainingTests(unittest.TestCase):
             prepare_cache(root / "cache", source, root / "tokenizer.json", "<|endoftext|>", 17)
             config = root / "config.toml"
             config.write_text(
+                'description="Tiny dense GPT regression fixture; small batches and steps keep training and checkpoint checks bounded."\n'
                 '[data]\ndataset_id="local"\nsubset="local"\ntrain_split="train"\n'
                 'val_split="test"\ntrain_documents=20000000\nval_documents=1\nshuffle_buffer_size=0\n'
                 f'[tokenizer]\npath="{root}/tokenizer.json"\neos_token="<|endoftext|>"\n'

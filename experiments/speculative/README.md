@@ -55,6 +55,20 @@ It uses microbatch8/accumulation5; the MLA config uses microbatch2/accumulation2
 Run summaries and 100M-token loss milestones are saved to the
 [experiment registry](../../src/llm_training/experiments/README.md) automatically.
 
+For the deeper dense experiment, train 16 independent blocks at the same width
+with tied embeddings, the same tokenizer, corpus, effective batch and LR schedule:
+
+```sh
+MLX_ENABLE_TF32=0 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer PYTHONPATH=src \
+  .local/venv-mlx-swa/bin/python -m llm_training.pretraining_mlx \
+  --config configs/pretraining/sequential_gpt_mlx_dense_depth16_qwen_multilingual_2b.toml
+```
+
+This starts fresh weights and reuses the prepared cache. Outputs go under
+`artifacts/pretraining/gpt-mlx-dense-depth16-qwen-multilingual-2b-*`.
+Compare held-out loss and samples at the same token milestones, and check tok/s
+to see the training cost of the deeper stack.
+
 For resuming an interrupted training run, use its saved configuration:
 
 ```sh
@@ -70,5 +84,5 @@ Existing 8k-tokenizer checkpoints are not resumed for this experiment.
 
 This run learns multilingual next-token prediction. The dense checkpoint can be
 selected directly as `DRAFT` in [notebook 16](../../notebooks/16_speculative_decoding.ipynb)
-to test cached draft speed and acceptance. Target-trajectory training is a subsequent
-step for improving agreement with the target.
+to test cached draft speed and acceptance. Both dense configurations train ordinary
+next-token prediction without teacher supervision.

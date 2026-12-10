@@ -53,7 +53,7 @@ def main():
             print(f"Restored {args.path}")
         else:
             registry.refresh_presence()
-            sql = ("SELECT name,parameter_count,total_tokens,final_val_loss,"
+            sql = ("SELECT name,description,parameter_count,total_tokens,final_val_loss,"
                    "round(wall_tokens_per_second) AS wall_tok_s,artifacts_present FROM runs "
                    "ORDER BY parameter_count,name" if args.command == "list" else args.sql)
             if not sql.lstrip().lower().startswith(("select", "with")):

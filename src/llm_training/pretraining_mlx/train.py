@@ -287,4 +287,8 @@ def train(model: GPT, train_tokens, val_tokens, config: TrainConfig,
             if record_samples is not None:
                 record_samples(step)
             progress.update(step, train_loss=train_loss, learning_rate=learning_rate)
+            every = getattr(record_metrics, "live_every", 0)
+            if every and (step == start_step + 1 or step % every == 0 or step == config.steps):
+                record_metrics.live(step, train_loss, progress.metrics(), learning_rate,
+                                    gradient_norm.item())
     return optimizer

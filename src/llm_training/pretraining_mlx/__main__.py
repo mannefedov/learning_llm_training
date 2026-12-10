@@ -19,6 +19,7 @@ except ModuleNotFoundError:
 def train_from_config(config_path: Path, resume: Path | None = None,
                       *, anneal_steps: int | None = None, new_cache: bool = False,
                       allow_accumulation_change: bool = False,
+                      allow_grad_clip_change: bool = False,
                       anneal_schedule: str | None = None) -> Path:
     load_dotenv(Path.cwd() / ".env", override=False)
     import mlx.core as mx
@@ -38,10 +39,14 @@ def train_from_config(config_path: Path, resume: Path | None = None,
     config_text = config_path.read_text(encoding="utf-8")
     config = tomllib.loads(config_text)
     required = {"data", "tokenizer", "model", "training", "output"}
-    optional = {"generation", "cache", "checkpoint", "statistics", "resume_anneal"}
-    if not required <= set(config) or set(config) - required - optional:
-        raise ValueError("Config requires data, tokenizer, model, training and output; "
-                         "optional sections: " + ", ".join(sorted(optional)))
+    optional = {"generation", "cache", "checkpoint", "statistics", "resume_anneal", "monitoring"}
+    if not required <= set(config) or set(config) - required - optional - {"description"}:
+        raise ValueError("Config requires data, tokenizer, model, training and output tables; "
+                         "new runs also require description. Optional tables: " + ", ".join(sorted(optional)))
+    from llm_training.experiments.config import training_description
+    description = training_description(config, allow_legacy=resume is not None)
+    from llm_training.monitoring.live import settings as monitoring_settings
+    monitoring_config = monitoring_settings(config)
     output_dir = Path(config["output"]["directory"])
     tokenizer = Tokenizer.from_file(config["tokenizer"]["path"])
     from llm_training.tokenization.pretrained import model_vocabulary_size
@@ -49,6 +54,8 @@ def train_from_config(config_path: Path, resume: Path | None = None,
                              **config["model"])
     train_config = TrainConfig(**config["training"])
     anneal = config.get("resume_anneal")
+    if allow_grad_clip_change and resume is None:
+        raise ValueError("--allow-grad-clip-change requires --resume")
     if anneal_schedule is not None and (anneal_steps is None or anneal_schedule not in ("cosine", "staircase")):
         raise ValueError("--anneal-schedule requires --anneal-steps and cosine or staircase")
     if allow_accumulation_change and (not new_cache or anneal_steps is None):
@@ -138,7 +145,8 @@ def train_from_config(config_path: Path, resume: Path | None = None,
             resume, model, optimizer, config, train_config,
             Path(config["tokenizer"]["path"]), cache_signature,
             keep_saved_lr=anneal_steps is not None, new_cache=new_cache,
-            allow_accumulation_change=allow_accumulation_change)
+            allow_accumulation_change=allow_accumulation_change,
+            allow_grad_clip_change=allow_grad_clip_change)
         print(f"Resuming from step {start_step:,}; target: {train_config.steps:,}")
     if anneal_steps is not None:
         start_lr = optimizer.learning_rate.item()
@@ -167,6 +175,8 @@ def train_from_config(config_path: Path, resume: Path | None = None,
         **environment_metadata(tokenizer_path),
         "backend": "mlx",
         "run_name": output_dir.name,
+        "description": description,
+        "monitoring_config": monitoring_config,
         "model_config": asdict(model_config),
         "effective_depth": model_config.effective_depth,
         "training_config": asdict(train_config),
@@ -233,12 +243,15 @@ def main() -> None:
                         help="With --resume, use the new sequential cache from its first batch")
     parser.add_argument("--allow-accumulation-change", action="store_true",
                         help="Allow a different accumulation count in a new-cache anneal branch")
+    parser.add_argument("--allow-grad-clip-change", action="store_true",
+                        help="With --resume, allow the config's changed gradient clipping threshold")
     parser.add_argument("--anneal-schedule", choices=("cosine", "staircase"),
                         help="Schedule for a new --anneal-steps branch")
     args = parser.parse_args()
     train_from_config(args.config, resume=args.resume, anneal_steps=args.anneal_steps,
                       new_cache=args.resume_new_cache,
                       allow_accumulation_change=args.allow_accumulation_change,
+                      allow_grad_clip_change=args.allow_grad_clip_change,
                       anneal_schedule=args.anneal_schedule)
 
 
